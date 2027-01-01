@@ -1,5 +1,11 @@
 # ProofShip
 
+**[Try the live Knolo regression lab](https://chawanzhen.github.io/ProofShip/)** · [Reproduce locally](lab/README.md) · [Rule and receipt](knolo/compat-proof/verification.json)
+
+All three Knolo versions can read a Cortex answer they wrote themselves. Can they still read yesterday's answer? Your browser runs three published packages on the same 6.2.6 record. **6.2.6 passes, 6.2.7 blocks, 6.2.8 passes.** Change the question to see all three reject it. Switch to the fresh example to generate another record locally.
+
+ProofShip reproduces [a regression documented and fixed by revfactory in Knolo #2700](https://github.com/HiveForensics-AI/knolo-core/pull/2700). The [pinned rule](knolo/compat-rules/compat/SKILL.md) defines the checks. It contains no verdict table. Use `node scripts/compat.mjs --candidate 6.2.7` after the Knolo install below to see the release gate exit 1.
+
 **Can one agent catch a release mistake that another agent missed?** ProofShip checks a package against a publish rule retrieved from Knolo. The sender supplies a test packet. A separate reviewer decides whether the evidence is enough.
 
 [Open the case locally](index.html) · [Verify locally](#verify-locally) · [Runtime pack and receipts](knolo/README.md#runtime-evidence) · [中文说明](README.zh-CN.md)

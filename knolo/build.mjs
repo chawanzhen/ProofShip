@@ -86,4 +86,4 @@ await isolated(async ({ home, options, run }) => {
 });
 const report = await verifyProof(out, pack);
 save(join(out, 'verification.json'), report);
-console.log('Rebuilt the pinned image and verified both profiles in ' + out);
+console.log('Rebuilt the pinned image and verified ' + pack.profiles.join(' and ') + ' in ' + out);

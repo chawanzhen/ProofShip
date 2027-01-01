@@ -1,0 +1,39 @@
+{
+  "compat": {
+    "policy": {
+      "profile": "compat",
+      "subject": "@knolo/core",
+      "operation": "verifyCortexAnswer",
+      "writer": "6.2.6",
+      "runs": 2,
+      "acceptOriginal": true,
+      "rejectOtherQuestion": true,
+      "query": "compat candidate",
+      "receiptId": "qr_d298d5d560c14eb4aca12bdc",
+      "sha256": "2618d1cd9a773e5f39e9b765e211d36dd5c0a0bee49353d3291ae2338e757350",
+      "stateRoot": "sha256-ceb4c2c7deb72b8e9f49d1f3223e61b9a9a327ed7ef7625e51a1e0348ebf2df4",
+      "objectId": "sha256-ea91a2c837ca2e4cf001e0eccc1dd67a6f88fcfea26678b263b5d5ae4dc2153a",
+      "ruleText": "Run verifyCortexAnswer twice on an answer written by @knolo/core 6.2.6. Each run must accept the original question and reject a different question."
+    },
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_d298d5d560c14eb4aca12bdc",
+      "byteSha256": "2618d1cd9a773e5f39e9b765e211d36dd5c0a0bee49353d3291ae2338e757350",
+      "stateRoot": "sha256-ceb4c2c7deb72b8e9f49d1f3223e61b9a9a327ed7ef7625e51a1e0348ebf2df4",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-84671b2b18df7a090e4e6afa046dcf844996c4da64558dc453750772ae84a68b",
+      "pack": {
+        "byteSha256": "2618d1cd9a773e5f39e9b765e211d36dd5c0a0bee49353d3291ae2338e757350",
+        "stateRoot": "sha256-ceb4c2c7deb72b8e9f49d1f3223e61b9a9a327ed7ef7625e51a1e0348ebf2df4"
+      }
+    }
+  }
+}

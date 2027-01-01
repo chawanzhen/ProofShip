@@ -25,6 +25,12 @@ jobs:
       - name: Verify receipts, audit saved handoffs and rebuild the runtime pack
         run: node scripts/judge.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test knolo/compat.test.mjs
+      - name: Rebuild the compatibility rule and test three Knolo releases
+        run: node scripts/compat.mjs
+      - run: node scripts/pages.mjs
+      - name: Check the live lab in an offline browser
+        run: node scripts/verify-lab.mjs
       - run: npm run demo
       - run: npm run check:bundle
       - name: Verify the release candidate

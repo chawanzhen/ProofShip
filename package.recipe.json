@@ -1,6 +1,8 @@
 {
   "inputs": [
     "action.yml", "dist", "integrations", "index.html",
+    "lab", "knolo/compat-rules", "knolo/compat-proof", "knolo/compat-browser.mjs",
+    "knolo/compat-engine.mjs", "knolo/compat-pin.mjs", "knolo/compat-policy.mjs", "knolo/compat.test.mjs",
     "bin", "src", "inspect", "Open-ProofShip.cmd", "docs", "README.md", "README.zh-CN.md", "LICENSE",
     "knolo/build.mjs", "knolo/index.mjs", "knolo/replay.mjs", "knolo/runtime-policy.mjs", "knolo/independent.mjs", "knolo/verify.mjs", "knolo/local.mjs", "knolo/test.mjs",
     "knolo/README.md", "knolo/package.json", "knolo/package-lock.json", "knolo/rules", "knolo/proof", "knolo/runtime-rules", "knolo/runtime-proof",

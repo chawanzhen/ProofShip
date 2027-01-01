@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ProofShip · Knolo replay lab</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script defer src="./view.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#006855"/><path fill="#fcfff7" d="M6 22h28l-6 9H13zM9 20l10-12v12z"/><path fill="#8aebbc" d="M21 7l11 13H21z"/><path fill="none" stroke="#006855" stroke-width="2.2" d="m16 25 3 3 6-6"/></svg>
+      ProofShip
+    </a>
+    <a class="earlier" href="./handoff/">Handoff demo</a>
+    <a href="https://github.com/chawanzhen/ProofShip/tree/main/lab">Lab guide</a>
+    <a class="source" href="https://github.com/chawanzhen/ProofShip">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow"><i></i> Knolo regression lab</div>
+        <h1>Which release <em>broke replay?</em></h1>
+        <p>Knolo 6.2.6 saved a record of a question and its answer. Try the same record in three npm releases, twice each, right in your browser.</p>
+      </div>
+      <svg class="art" viewBox="0 0 368 170" aria-hidden="true" fill="none" stroke="#103436" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+        <defs>
+          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.1" stroke="none" fill="#a8c6bc"/></pattern>
+          <pattern id="hatch" width="5" height="5" patternTransform="rotate(34)" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#066952" stroke-width="1.3"/></pattern>
+        </defs>
+        <path d="M0 12h368v147H0z" fill="url(#dots)" stroke="none"/>
+        <circle cx="259" cy="78" r="54" fill="#ffd188"/>
+        <path d="M297 22l9-11m1 21 12-7m-3 19 13-4M40 66q13-3 20 7 6-12 16-13m219 26q8-3 12 3 4-10 13-10"/>
+        <path d="M15 128h335m-303 8h51m174 0h49m-309 9h58m234 0h34" stroke-width="1.5"/>
+        <path d="M94 139h201l-57 16H130z" fill="url(#hatch)" stroke="none"/>
+        <path d="M176 106V14l-30 11 30 6" fill="#ffa46f"/>
+        <path d="M176 30 86 98h90Z" fill="#fffef3"/>
+        <path d="M175 30 86 98h30Z" fill="#c0efd3"/>
+        <path d="M186 18v80h87Q222 75 186 18Z" fill="#86dfb5"/>
+        <path d="M186 18v80h20Z" fill="#0e8368"/>
+        <path d="M94 107h183l-32 32H120Z" fill="#006855"/>
+        <path d="M94 107h183l-9 9H101Z" fill="#e7fbce"/>
+        <path d="M124 124h39m-34 7h18" stroke="#8adeb5"/>
+        <g transform="translate(216 122)">
+          <circle r="27" fill="#fffcf1"/>
+          <path d="m-13 0 9 9 18-19" stroke="#006855" stroke-width="6"/>
+        </g>
+        <path d="M61 111h24m-57 7h46m-6 36h30m170 0h14"/>
+      </svg>
+    </header>
+    <section id="lab" aria-label="Replay comparison" data-state="running">
+      <form autocomplete="off">
+        <fieldset disabled>
+          <div class="record">
+            <label for="fixture">Saved record</label>
+            <select id="fixture">
+              <option value="upstream">Upstream example</option>
+              <option value="fresh">Fresh example</option>
+            </select>
+          </div>
+          <div class="query">
+            <div class="actions">
+              <label for="question">Question</label>
+              <button type="button" id="change">Change question</button>
+              <button type="button" id="restore">Restore</button>
+            </div>
+            <textarea id="question" rows="1" spellcheck="false" placeholder="Empty question"></textarea>
+          </div>
+          <button id="rerun" type="submit">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2 7M20 5v6h-6"/></svg>
+            Run again
+          </button>
+        </fieldset>
+      </form>
+      <div id="results"></div>
+      <p id="summary" role="status">Loading the three Knolo releases…</p>
+      <noscript>Enable JavaScript to run this lab.</noscript>
+      <details id="evidence" hidden>
+        <summary>Inspect both runs and the rule</summary>
+        <div class="evidence-body">
+          <p>Each release must accept the original question twice and reject a separate, mismatched question. The self-check tests whether that release can read a record it just created.</p>
+          <div id="runs"></div>
+          <dl>
+            <dt>Input record SHA-256</dt><dd id="sha256"></dd>
+            <dt>Rule receipt ID</dt><dd id="receipt"></dd>
+            <dt>Policy image SHA-256</dt><dd id="policy-hash"></dd>
+            <dt>State root</dt><dd id="state-root"></dd>
+          </dl>
+        </div>
+      </details>
+    </section>
+    <section class="history">
+      <h2>What changed in 6.2.7?</h2>
+      <p>Knolo changed the order of fields in its V4 Cortex records. Version 6.2.7 rejected valid records saved by 6.2.6. revfactory first documented and fixed the regression in <a href="https://github.com/HiveForensics-AI/knolo-core/pull/2700">Knolo #2700</a>. Version 6.2.8 restored compatibility.</p>
+    </section>
+  </main>
+  <footer>
+    <span>These checks cover replay only. ProofShip cannot authorize a release.</span>
+    <a href="./handoff/">Handoff demo</a>
+    <a href="./licenses.txt">Licenses</a>
+  </footer>
+</body>
+</html>

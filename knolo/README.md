@@ -1,5 +1,7 @@
 # Offline Knolo policies for ProofShip
 
+**Live compatibility check.** [Try the lab](https://chawanzhen.github.io/ProofShip/) or [run it in Node](../lab/README.md). The `compat candidate` query retrieves a [two-run replay rule](compat-rules/compat/SKILL.md). Inspect its [image](compat-proof/rules.v5), [trusted pin](compat-pin.mjs), [receipt](compat-proof/compat.json) and [official verification and citation](compat-proof/verification.json). This separate image leaves the earlier release and runtime pins unchanged.
+
 **Lane 3 reviewer path.** From the repository root, run the [two commands in the project guide](../README.md#verify-locally). Start with the [runtime image](runtime-proof/rules.v5) and the [publish receipt](runtime-proof/publish.json). They drive the package review in [the interactive case](../index.html). The build image below covers a separate ZIP example.
 
 ## Build evidence

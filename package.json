@@ -7,6 +7,7 @@
   "private": true,
   "files": [
     "bin", "src", "inspect", "Open-ProofShip.cmd", "README.zh-CN.md", "docs", "index.html",
+    "lab", "knolo/compat-rules", "knolo/compat-proof",
     "knolo/*.mjs", "knolo/package.json", "knolo/package-lock.json", "knolo/README.md",
     "knolo/rules", "knolo/proof", "knolo/runtime-rules", "knolo/runtime-proof", "tests", "examples", "scripts", "showcase",
     "proofship.json", "package.recipe.json", "action.yml", "dist", "integrations"

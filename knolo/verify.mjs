@@ -4,14 +4,16 @@ import { pathToFileURL } from 'node:url';
 import { isolated, root } from './local.mjs';
 import { loadPolicy } from './index.mjs';
 import { loadRuntimePolicy } from './runtime-policy.mjs';
+import { loadCompatPolicy } from './compat-policy.mjs';
 
 const releasePack = { profiles: ['preview', 'release'], source: 'rules', load: loadPolicy };
 export const runtimePack = { profiles: ['smoke', 'publish'], source: 'runtime-rules', load: loadRuntimePolicy };
+export const compatPack = { profiles: ['compat'], source: 'compat-rules', load: loadCompatPolicy };
 
 export function packArgs(args) {
-  return args[0] === '--runtime'
-    ? { pack: runtimePack, path: args[1], proof: 'runtime-proof' }
-    : { pack: releasePack, path: args[0], proof: 'proof' };
+  if (args[0] === '--compat') return { pack: compatPack, path: args[1], proof: 'compat-proof' };
+  if (args[0] === '--runtime') return { pack: runtimePack, path: args[1], proof: 'runtime-proof' };
+  return { pack: releasePack, path: args[0], proof: 'proof' };
 }
 
 export async function verifyProof(dir, pack = releasePack) {

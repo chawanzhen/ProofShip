@@ -1,5 +1,7 @@
 # ProofShip · 交付包验收
 
+**[在线验收 Knolo 自己](https://chawanzhen.github.io/ProofShip/)**　三个版本都能读取各自写出的记录。换成同一条 6.2.6 的 V4 Cortex 记录后，6.2.6 通过、6.2.7 拦截、6.2.8 再次通过。浏览器会实际运行这三个 npm 包。选择 Fresh example 可现场生成新记录，改动问题后再点 Restore 就能做对照。此实验复现 [revfactory 在 Knolo #2700 记录和修复的历史问题](https://github.com/HiveForensics-AI/knolo-core/pull/2700)。[本地复现和接入说明](lab/README.md)
+
 **本地参赛预览**　双击 [index.html](index.html) 查看英文演示。在项目根目录使用 Node.js 24.15.0 和 npm，按[两条复现命令](README.md#verify-locally)核对四份回执、七个已保存场景，并重新挂载运行时知识包。演示中的真实包交接记录来自 0.9.0。复核程序使用 0.15.1，不执行两个目标包，也不直接授权发布。
 
 **0.15 · 自动发现下游项目和追踪跨函数参数**　运行 `learn` 时加上 `--discover archives --report learning.json`，可从本地 npm 归档中选出依赖基线版本的项目。追踪器会沿局部函数传递字面量，独立参考实现可按文档计算部分数学与文本操作的答案。[查看联网收集、离线学习和证据边界](docs/diff.md#discover-downstream-archives)。

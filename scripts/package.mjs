@@ -28,6 +28,13 @@ if (step === 'pack') {
 } else if (step === 'inspect') {
   const required = [
     'action.yml',
+    'lab/trace-core-6.2.6.json',
+    'lab/NOTICE',
+    'scripts/compat.mjs',
+    'knolo/compat-proof/rules.v5',
+    'knolo/compat-proof/compat.json',
+    'knolo/compat-proof/verification.json',
+    'knolo/compat-rules/compat/SKILL.md',
     'dist/proofship.cjs',
     'dist/THIRD-PARTY.txt',
     'scripts/connect.mjs',
