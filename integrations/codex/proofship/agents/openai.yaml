@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProofShip"
+  short_description: "Check releases, generate cases and compare versions"
+  default_prompt: "Use $proofship to check my release archive and list any files that block handoff."

@@ -1,0 +1,7 @@
+{
+  "protocol": "proofship.blind.decimal.supplement.v1",
+  "scope": "Secondary deterministic functional checks only, separate from the primary 20 pairs. Use both versions of number-precision and round-to pinned in examples/blind/pins.json. Fixed 2 x 80 cases for each package. No adaptive additions.",
+  "inputs": "Local README and .d.ts only for package behavior. No issue, changelog, test, implementation or online lookup. Use the primary suite files only as schema and mode examples.",
+  "checks": "Ordinary prices, small decimals and scientific notation. round-to accepts numbers and documents default, nearest-even and four directed modes. number-precision declares number or string inputs, decimal rounding, digit counts, conversion and arithmetic. Include scientific notation with e and E. No ambiguous negative ties. Only terminating quotients. Derive equals via Python Decimal on exact input text, require a round-trip representable JS number.",
+  "scoring": "Count each side against equals independently, even when both versions agree. Treat documented rounding normalization and precision boundary warnings as inconclusive when relevant. Keep unsupported results, skips and exceptions separate. Check discrepancies by independent direct public calls in fresh processes and exact arithmetic before classification. Treat digitLength semantics as inferred where ambiguous. A changed output alone is not a defect. Record all cases and hashes before upstream lookup."
+}

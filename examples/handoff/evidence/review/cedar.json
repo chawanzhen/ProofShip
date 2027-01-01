@@ -1,0 +1,137 @@
+{
+  "schema": "proofship.handoff.v1",
+  "verdict": "FAILED",
+  "packetSha256": "ec4407a74c27b4e429970eaa8f5e91eacc62553056fe869098549912860d2eec",
+  "profile": "publish",
+  "node": "v24.15.0",
+  "platform": "linux",
+  "arch": "x64",
+  "package": {
+    "name": "strip-indent",
+    "version": "4.1.1"
+  },
+  "candidateSha256": "d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026",
+  "suiteSha256": "613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6",
+  "baselineSha256": "4d5e21cd9bb79c88fb7bf3afe9fbd17a345f15b7fc134247682a6e369d1644e7",
+  "policy": {
+    "profile": "publish",
+    "query": "publish candidate",
+    "receiptId": "qr_4e76a13ef97647f2b9a82fb1",
+    "sha256": "3dd216c939132bdeee4878874ab6a6e2c0bd3d44e0a2c6d2b8117658d41a18fc",
+    "stateRoot": "sha256-94fc008e399ce325ce68777acb99442da15b675002ca22560ce04c0a75759c01",
+    "objectId": "sha256-522b3c774a9810af7d6cef96cf86fb07ed941b9a27f4ccbea872f2b84c664e21",
+    "ruleText": "Run twice. Check an exact value for each called entry and every listed behavior. Block wrong or missing evidence.",
+    "minCalls": 1,
+    "minExpected": 1,
+    "runs": 2,
+    "perEntry": true,
+    "required": [
+      {
+        "id": "keep-line",
+        "package": "strip-comments",
+        "check": {
+          "mode": "require",
+          "args": [
+            "//update",
+            {
+              "line": false
+            }
+          ],
+          "equals": "//update"
+        }
+      },
+      {
+        "id": "strip-block",
+        "package": "strip-comments",
+        "check": {
+          "mode": "require",
+          "args": [
+            "/*count*/",
+            {
+              "line": false
+            }
+          ],
+          "equals": ""
+        }
+      },
+      {
+        "id": "blank-line",
+        "package": "strip-indent",
+        "check": {
+          "mode": "import",
+          "export": "dedent",
+          "args": [
+            " "
+          ],
+          "equals": ""
+        }
+      },
+      {
+        "id": "keep-text",
+        "package": "strip-indent",
+        "check": {
+          "mode": "import",
+          "export": "dedent",
+          "args": [
+            " \nalpha\n\t\n"
+          ],
+          "equals": "alpha"
+        }
+      },
+      {
+        "id": "indent-depth",
+        "package": "strip-indent",
+        "check": {
+          "mode": "import",
+          "export": "default",
+          "args": [
+            "\tunicorn\n\t\tcake"
+          ],
+          "equals": "unicorn\n\tcake"
+        }
+      }
+    ]
+  },
+  "runs": 2,
+  "issues": [
+    {
+      "caseIndex": 4,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    },
+    {
+      "caseIndex": 5,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    },
+    {
+      "caseIndex": 6,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    },
+    {
+      "caseIndex": 7,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    },
+    {
+      "caseIndex": 8,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    },
+    {
+      "caseIndex": 9,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    }
+  ],
+  "stage": "review",
+  "cleared": false,
+  "coverage": {
+    "calls": 52,
+    "expected": 13
+  },
+  "missing": [],
+  "message": "A stable result differs from the approved suite.",
+  "exit": 1
+}

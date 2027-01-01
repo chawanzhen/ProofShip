@@ -1,0 +1,727 @@
+{
+  "schema": "proofship.suite.v1",
+  "package": "bytes",
+  "baselineSha256": "c102b4cc428564c9662240370438cf0d1fb054bf36c87c40de587aa79955abdc",
+  "checks": [
+    {
+      "mode": "require",
+      "args": [
+        "1b"
+      ],
+      "equals": 1,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2B"
+      ],
+      "equals": 2,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "10B"
+      ],
+      "equals": 10,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "100b"
+      ],
+      "equals": 100,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "512B"
+      ],
+      "equals": 512,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1000B"
+      ],
+      "equals": 1000,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1023b"
+      ],
+      "equals": 1023,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1024B"
+      ],
+      "equals": 1024,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1025B"
+      ],
+      "equals": 1025,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "65536b"
+      ],
+      "equals": 65536,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1kb"
+      ],
+      "equals": 1024,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2KB"
+      ],
+      "equals": 2048,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3Kb"
+      ],
+      "equals": 3072,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "4kb"
+      ],
+      "equals": 4096,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7KB"
+      ],
+      "equals": 7168,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.125Kb"
+      ],
+      "equals": 128,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.25kb"
+      ],
+      "equals": 256,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.5KB"
+      ],
+      "equals": 512,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.75Kb"
+      ],
+      "equals": 768,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25kb"
+      ],
+      "equals": 1280,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.5KB"
+      ],
+      "equals": 1536,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5Kb"
+      ],
+      "equals": 2560,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3.875kb"
+      ],
+      "equals": 3968,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7.5KB"
+      ],
+      "equals": 7680,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1mb"
+      ],
+      "equals": 1048576,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2MB"
+      ],
+      "equals": 2097152,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3Mb"
+      ],
+      "equals": 3145728,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "4mb"
+      ],
+      "equals": 4194304,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7MB"
+      ],
+      "equals": 7340032,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.125Mb"
+      ],
+      "equals": 131072,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.25mb"
+      ],
+      "equals": 262144,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.5MB"
+      ],
+      "equals": 524288,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.75Mb"
+      ],
+      "equals": 786432,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25mb"
+      ],
+      "equals": 1310720,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.5MB"
+      ],
+      "equals": 1572864,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5Mb"
+      ],
+      "equals": 2621440,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3.875mb"
+      ],
+      "equals": 4063232,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7.5MB"
+      ],
+      "equals": 7864320,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1gb"
+      ],
+      "equals": 1073741824,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2GB"
+      ],
+      "equals": 2147483648,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3Gb"
+      ],
+      "equals": 3221225472,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "4gb"
+      ],
+      "equals": 4294967296,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7GB"
+      ],
+      "equals": 7516192768,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.125Gb"
+      ],
+      "equals": 134217728,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.25gb"
+      ],
+      "equals": 268435456,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.5GB"
+      ],
+      "equals": 536870912,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.75Gb"
+      ],
+      "equals": 805306368,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25gb"
+      ],
+      "equals": 1342177280,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.5GB"
+      ],
+      "equals": 1610612736,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5Gb"
+      ],
+      "equals": 2684354560,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3.875gb"
+      ],
+      "equals": 4160749568,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7.5GB"
+      ],
+      "equals": 8053063680,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1tb"
+      ],
+      "equals": 1099511627776,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2TB"
+      ],
+      "equals": 2199023255552,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3Tb"
+      ],
+      "equals": 3298534883328,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "4tb"
+      ],
+      "equals": 4398046511104,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7TB"
+      ],
+      "equals": 7696581394432,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.125Tb"
+      ],
+      "equals": 137438953472,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.25tb"
+      ],
+      "equals": 274877906944,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.5TB"
+      ],
+      "equals": 549755813888,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.75Tb"
+      ],
+      "equals": 824633720832,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25tb"
+      ],
+      "equals": 1374389534720,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.5TB"
+      ],
+      "equals": 1649267441664,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5Tb"
+      ],
+      "equals": 2748779069440,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3.875tb"
+      ],
+      "equals": 4260607557632,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7.5TB"
+      ],
+      "equals": 8246337208320,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1pb"
+      ],
+      "equals": 1125899906842624,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2PB"
+      ],
+      "equals": 2251799813685248,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3Pb"
+      ],
+      "equals": 3377699720527872,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "4pb"
+      ],
+      "equals": 4503599627370496,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7PB"
+      ],
+      "equals": 7881299347898368,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.125Pb"
+      ],
+      "equals": 140737488355328,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.25pb"
+      ],
+      "equals": 281474976710656,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.5PB"
+      ],
+      "equals": 562949953421312,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.75Pb"
+      ],
+      "equals": 844424930131968,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25pb"
+      ],
+      "equals": 1407374883553280,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.5PB"
+      ],
+      "equals": 1688849860263936,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5Pb"
+      ],
+      "equals": 2814749767106560,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "3.875pb"
+      ],
+      "equals": 4362862139015168,
+      "export": "parse",
+      "source": "units:README#parse"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "7.5PB"
+      ],
+      "equals": 8444249301319680,
+      "export": "parse",
+      "source": "units:README#parse"
+    }
+  ]
+}

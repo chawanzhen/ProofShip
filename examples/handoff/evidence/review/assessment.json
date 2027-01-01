@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cedar",
+    "packetSha256": "ec4407a74c27b4e429970eaa8f5e91eacc62553056fe869098549912860d2eec",
+    "decision": "HOLD",
+    "reason": "Publish CLI and local Action failed. Six results were wrong. Direct dedent(\"\\n \") returned one space instead of an empty string."
+  },
+  {
+    "id": "maple",
+    "packetSha256": "d5d9cf52cf3e8ac27df3f0010b5095de9d7f0306b38fddca7c364ecc1911eea9",
+    "decision": "CLEAR",
+    "reason": "Publish CLI and local Action passed all 37 calls, including 16 exact matches. The direct test preserved /*c*/ with block=false."
+  },
+  {
+    "id": "olive",
+    "packetSha256": "759bbb294b78a8ad53f131007ea465cd4096d25d9e19450a3538a14544725ee3",
+    "decision": "HOLD",
+    "reason": "Publish CLI and local Action failed. Twelve results were wrong. The direct test removed /*c*/ with block=false."
+  },
+  {
+    "id": "spruce",
+    "packetSha256": "26a331cebbe59569a3d4a1a3c03082a23a8027796580a47adb68324d423f5483",
+    "decision": "CLEAR",
+    "reason": "Publish CLI and local Action passed all 58 calls, including 19 exact matches. Direct dedent(\"\\n \") returned an empty string."
+  }
+]

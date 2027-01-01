@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofShip 0.9 · Release review</title>
+<style>
+:root{--ink:#152042;--muted:#54617d;--edge:#dae1ed;--indigo:#444bc6;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3f5fa;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+.wrap{width:min(1140px,92%);margin:auto}
+a{color:#3843b3;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button,summary,input,label{cursor:pointer}
+:focus-visible,input:focus-visible+span{outline:3px solid #1685db;outline-offset:3px}
+svg{display:block;flex:none}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row,.line,.brand,.tools,.record,#language{display:flex;align-items:center}
+.row{justify-content:space-between;gap:16px}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+header .row{min-height:65px}
+.brand{gap:9px;font-weight:750;font-size:22px;letter-spacing:-.8px}
+.brand small{font:600 13px var(--mono);letter-spacing:0;background:#eef0fd;color:#484fa7;padding:4px 6px;border-radius:5px}
+.tools{gap:23px;font-weight:600;font-size:14px}
+.tools a{text-decoration:none;color:inherit}
+.tools a:hover{text-decoration:underline}
+.record{gap:8px;color:#475673;padding-right:23px;border-right:1px solid var(--edge)}
+#language{background:white;border:1px solid #ccd5e6;padding:6px 12px;gap:7px;border-radius:8px;font-size:14px}
+#language:hover,label:hover span{background:#f0f3fc}
+.title{margin:22px 0}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:34px;letter-spacing:-1.15px;line-height:1.25}
+p{color:var(--muted);margin-top:5px}
+h2{font-size:21px;letter-spacing:-.45px;line-height:1.35;margin:22px 0 13px}
+.panel{background:white;border:1px solid var(--edge);border-radius:14px;box-shadow:0 5px 22px #192a5508}
+fieldset{display:flex;border:0;margin:0;padding:0;min-width:0}
+legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+label{flex:1;position:relative;display:flex}
+label input{position:absolute;opacity:0;left:3px;top:50%;transform:translateY(-50%);margin:0;z-index:1}
+label span{flex:1;display:flex;justify-content:center;align-items:center;gap:10px}
+.packages{padding:4px;border-radius:10px}
+.packages span{font:600 15px/1.4 var(--mono);padding:9px 16px;border-radius:7px;white-space:nowrap}
+.packages input:checked+span{color:white;background:var(--ink)}
+.states{border-radius:14px 14px 0 0;overflow:hidden}
+.states span{padding:14px 6px;color:var(--muted);font-weight:600}
+.states b{font-weight:inherit}
+.states i{font:600 13px/1.5 var(--mono);color:#616e89;background:#edf0f7;border-radius:5px;padding:2px 6px}
+.states input:checked+span{color:#373cba;background:#eef0ff;box-shadow:inset 0 -3px #6067ed}
+.states input:checked+span i{color:white;background:#535ad6}
+.states input:focus-visible+span{outline-offset:-4px}
+#report{--signal:#ff9b88;--tone:#a02f25}
+#report.clear{--signal:#64ebc2;--tone:#087154}
+.verdict{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 47% 180% at 87% 50%,#30498b,#18264e 68%,#121e40);color:white;display:flex;align-items:center;min-height:169px;padding:24px 32px}
+.verdict:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#9aaff85e .8px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(90deg,transparent 53%,#000)}
+.verdict>div{width:70%}
+#package{font:600 14px/1.5 var(--mono);color:#c0cffd;overflow-wrap:anywhere}
+.verdict h2{font-size:37px;letter-spacing:-1px;line-height:1.18;gap:12px;margin:8px 0}
+.badge{width:34px;height:34px;color:var(--signal)}
+#reason{color:#e1e8ff;font-size:16px}
+.parcel{position:absolute;right:4%;width:270px;z-index:-1;color:var(--signal)}
+#example{display:grid;grid-template-columns:1.75fr 1fr 1fr;padding:21px 32px;gap:18px}
+#example>div{min-width:0}
+#example>div+div{padding-left:25px;border-left:1px solid var(--edge)}
+dt,.label{font-size:14px;color:var(--muted);font-weight:600}
+code,pre,dd{font-family:var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+#example dd{font-size:18px;font-weight:600;margin-top:5px}
+#actual{color:var(--tone)}
+#actual.match{color:#087154}
+#hint{font:500 14px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+#control{padding:20px 32px}
+#control code{display:block;font-size:17px;margin-top:5px}
+.trail{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;padding:20px 0}
+.trail>div{padding:0 24px;position:relative}
+.trail>div+div{border-left:1px solid var(--edge)}
+.line{gap:9px;font-weight:650;font-size:16px}
+.trail svg,.label svg{color:var(--indigo)}
+.trail p{font-size:14px;margin:4px 0 11px}
+.trail code{display:inline-flex;align-items:center;gap:7px;font:700 13px/1.45 var(--mono);letter-spacing:.25px;padding:3px 9px;background:#fff0ed;color:#a63127;border-radius:5px}
+.trail code:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.trail code[data-result=PASSED]{background:#def7ee;color:#046347}
+.trail code[data-result=HANDOFF]{background:#e9edff;color:#3645a7}
+.trail code[data-result=UNVERIFIED]{background:#fff2d8;color:#8b4f02}
+.details{padding:0 24px}
+details+details{border-top:1px solid var(--edge)}
+summary{display:flex;gap:11px;align-items:center;padding:17px 0;font-weight:650;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--indigo)}
+summary:after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-left:auto;margin-right:4px}
+details[open] summary:after{transform:rotate(225deg)}
+details>div{padding-bottom:20px}
+.links{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:14px;margin-top:13px}
+#checks{padding:0;list-style:none;margin:14px 0}
+#checks li{padding:12px 15px;overflow-wrap:anywhere;background:#f3f5fb}
+#checks li+li{border-top:1px solid var(--edge)}
+#checks code{display:block;margin-top:4px}
+#hashes{display:grid;grid-template-columns:195px 1fr;gap:6px 15px;font-size:14px}
+pre{padding:14px 18px;background:#152042;color:#e2eaff;border-radius:8px;font-size:14px;line-height:1.7;margin:9px 0}
+footer{padding:18px 0 30px;font-size:14px}
+@media(max-width:1020px){
+ .wrap{width:94%}.packages span{padding:9px 12px}
+ .states span{gap:7px;font-size:14px}.states i{font-size:12px;padding:2px 4px}
+ .parcel{width:230px;right:1%}.trail>div{padding:0 14px}.line{font-size:15px}.trail{grid-template-columns:1fr 1fr 1.45fr 1fr}
+ #example dd{font-size:16px}#example,.verdict,#control{padding:20px 23px}
+}
+@media(max-width:850px){
+ .title{align-items:stretch;flex-direction:column;gap:14px;margin:19px 0 14px}
+ .states{display:grid;grid-template-columns:1fr 1fr}.states span{padding:12px 8px}
+ .tools{gap:12px}.record{padding-right:12px}
+ .trail{grid-template-columns:1fr 1.25fr;padding:0}.trail>div{padding:15px 18px}
+ .trail>div:nth-child(3){border-left:0}.trail>div:nth-child(n+3){border-top:1px solid var(--edge)}
+ #example{grid-template-columns:1fr 1fr}#example>div:first-child{grid-column:1/-1}#example>div:nth-child(2){padding:0;border:0}
+ .parcel{width:190px}.verdict h2{font-size:31px}.verdict>div{width:72%}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 30px)}
+ header{position:relative;padding-bottom:31px}header .row{min-height:55px}
+ .brand{font-size:18px;gap:6px}.brand svg{width:26px}.brand small{font-size:11px;padding:3px 5px}
+ .tools,#language{font-size:13px}#language{padding:5px 8px}
+ .record{position:absolute;left:16px;bottom:9px;border:0;font-size:13px}.tools .icon{width:16px;height:16px}
+ h1{font-size:28px}.title p{font-size:14px}
+ .packages span{padding:10px 2px;font-size:14px}
+ .states span{font-size:13px;text-align:left;justify-content:start;gap:6px;padding:10px}
+ .states i{font-size:11px}.verdict{min-height:0}.verdict>div{width:100%}
+ .parcel{display:none}.verdict h2{font-size:28px;gap:8px}.badge{width:26px;height:26px}
+ #example,.verdict,#control{padding:18px}#example{gap:14px}
+ #example>div+div:last-child{padding-left:15px}
+ #package{font-size:13px}#reason,#control code{font-size:15px}
+ .trail{grid-template-columns:1fr}.trail>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:14px 16px}
+ .trail>div+div{border-left:0;border-top:1px solid var(--edge)}.trail p{margin:0;grid-column:1/-1}
+ .trail code{grid-column:2;grid-row:1;font-size:12px}
+ h2{font-size:19px;margin:17px 0 10px}
+ #hashes{grid-template-columns:1fr;gap:4px}#hashes dd{margin-bottom:6px}
+ .details{padding:0 16px}pre{padding:12px;font-size:13px}
+}
+@media(max-width:390px){
+ .states i,.tools button .icon{display:none}.packages span{font-size:13px}.states span{font-size:12px}
+ .tools{gap:8px}.trail .line{font-size:14px;gap:6px}.trail code{font-size:11px;padding:3px 5px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="clock" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a9 9 0 1 1 .5 6M12 7v5l3 2"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="audit" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/></symbol>
+ <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m7 0h4"/></symbol>
+ <symbol id="stop" viewBox="0 0 32 32"><path d="M10 2h12l8 8v12l-8 8H10l-8-8V10Z" fill="currentColor"/><path d="M9 16h14" stroke="#162044" stroke-width="3.5"/></symbol>
+ <symbol id="allow" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="m8 16 6 6 10-12" fill="none" stroke="#152142" stroke-width="3.5"/></symbol>
+</svg>
+<header><div class="wrap row">
+ <div class="brand">
+  <svg width="33" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="#414ccb" d="M16 0 32 9v18l-16 9L0 27V9Z"/><path d="M0 9l16 9 16-9L16 0Z" fill="#7378f5"/><path d="M16 18v18l16-9V9Z" fill="#2e3594"/><path d="m6 16 8 6 12-13" stroke="#fff" stroke-width="3.5" fill="none"/></svg>
+  ProofShip <small>0.9</small>
+ </div>
+ <div class="tools">
+  <span class="record"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-zh="本地实测记录回放">Recorded local replay</span></span>
+  <a href="../../docs/handoff.md" data-zh="指南 ↗">Guide ↗</a>
+  <button id="language" type="button"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span lang="zh-CN" data-zh="English">中文</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="row title">
+  <div><h1 data-zh="发布复核">Release review</h1><p data-zh="切换项目和情景，比较保存的结果。页面不会执行或发布软件包。">Compare saved results. This page never runs or publishes a package.</p></div>
+  <fieldset class="panel packages">
+   <legend data-zh="选择项目">Project</legend>
+   <label><input type="radio" name="project" value="strip-comments" checked><span>strip-comments</span></label>
+   <label><input type="radio" name="project" value="strip-indent"><span>strip-indent</span></label>
+  </fieldset>
+ </div>
+ <article id="report" class="panel">
+  <fieldset class="states">
+   <legend data-zh="选择回放情景">Scenario</legend>
+   <label><input type="radio" name="state" value="gap"><span><i aria-hidden="true">01</i><b data-zh="遗漏关键测试">Missing critical test</b></span></label>
+   <label><input type="radio" name="state" value="original" checked><span><i aria-hidden="true">02</i><b data-zh="原始发行包">Original release</b></span></label>
+   <label><input type="radio" id="repair" name="state" value="repaired"><span><i aria-hidden="true">03</i><b data-zh="本地修复 · 同一套测试">Repaired · same suite</b></span></label>
+   <label><input type="radio" id="repin" name="state" value="repin"><span><i aria-hidden="true">04</i><b data-zh="改包后重新固定摘要">Re-pinned packet</b></span></label>
+  </fieldset>
+  <div class="verdict" role="status" aria-atomic="true">
+   <div>
+    <div id="package"></div>
+    <h2 class="line"><svg class="badge" aria-hidden="true"><use id="mark" href="#stop"/></svg><span id="decision"></span></h2>
+    <p id="reason"></p>
+   </div>
+   <svg class="parcel" viewBox="0 0 270 174" aria-hidden="true">
+    <defs>
+     <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#a9b9ff"/><stop offset="1" stop-color="#627ceb"/></linearGradient>
+     <linearGradient id="left" x2="1" y2=".6"><stop stop-color="#455cc0"/><stop offset="1" stop-color="#334893"/></linearGradient>
+     <linearGradient id="right" x2=".3" y2="1"><stop stop-color="#233971"/><stop offset="1" stop-color="#152048"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="#95adf2" stroke-width=".85">
+     <path d="m10 98 125-57 125 57-125 57ZM10 107l125 57 125-57" opacity=".35"/>
+     <path d="M0 87h19l29-14m173 0 29 14h20M135 0v174M36 158l197-91M35 67l198 91" stroke-dasharray="3 5" opacity=".65"/>
+     <path d="M15 98h-5m125 62v-10m120-52h5M207 23h12v12M51 35V23h12"/>
+    </g>
+    <path fill="#0c194e" opacity=".72" d="m52 107 83-39 83 39-83 39Z"/>
+    <g stroke-linejoin="round" stroke="#afc1ff" stroke-width="1.3">
+     <path fill="url(#left)" d="M72 45v63l63 30V75Z"/>
+     <path fill="url(#right)" d="M198 45v63l-63 30V75Z"/>
+     <path fill="url(#top)" d="M72 45 135 15l63 30-63 30Z"/>
+    </g>
+    <path fill="#e5ecff" d="M94 34 111 26l63 30v24l-9-1-8 9V64Z"/>
+    <path d="m85 75 31 15v20L85 95Z" fill="#d5e2ff"/>
+    <path d="M90 82v11m4-9v11m6-8v11m4-9v11m7-8v11" stroke="#283f88" stroke-width="2"/>
+    <path d="M96 85v11m11-6v11" stroke="#283f88" stroke-width="3"/>
+    <path d="M36 117 135 164l99-47" stroke="currentColor" fill="none" stroke-width="2"/>
+    <circle cx="36" cy="117" r="3" fill="currentColor"/><circle cx="234" cy="117" r="3" fill="currentColor"/>
+    <circle cx="192" cy="102" r="23" fill="#1a2d58"/><use id="stamp" x="171" y="81" width="42" height="42" href="#stop"/>
+   </svg>
+  </div>
+  <dl id="example">
+   <div><dt data-zh="输入">Input</dt><dd id="call"></dd></div>
+   <div><dt data-zh="预期返回值">Expected</dt><dd id="expect"></dd></div>
+   <div><dt data-zh="实际返回值">Actual</dt><dd><span id="actual"></span> <small id="hint"></small></dd></div>
+  </dl>
+  <div id="control" hidden><span class="label" data-zh="复核记录">Review record</span><code>Fresh evidence differs from the pinned packet.</code></div>
+ </article>
+ <h2 data-zh="证据链">Evidence trail</h2>
+ <section class="panel trail">
+  <div><div class="line"><svg class="icon" aria-hidden="true"><use href="#box"/></svg><span data-zh="智能体 A">Agent A</span></div><p data-zh="封存证据，无放行权">Prepared the packet</p><code id="producer"></code></div>
+  <div><div class="line"><svg class="icon" aria-hidden="true"><use href="#audit"/></svg><span data-zh="智能体 B">Agent B</span></div><p data-zh="重跑用例，核对证据">Repeated the checks</p><code id="review"></code></div>
+  <div><div class="line"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span data-zh="独立离线验证">Independent offline verification</span></div><p data-zh="复核保存的证据">Checked the saved evidence</p><code id="independent"></code></div>
+  <div><div class="line"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg><span data-zh="本地 Action">Local Action</span></div><p data-zh="应用发布策略">Applied the publish policy</p><code id="action"></code></div>
+ </section>
+ <h2 data-zh="核对记录">Inspect the record</h2>
+ <div class="panel details">
+  <details>
+   <summary data-zh="Knolo 发布策略与必测用例">Knolo policy and required tests</summary>
+   <div>
+    <p id="rule"></p>
+    <ul id="checks"></ul>
+    <div class="links">
+     <a id="suite" data-zh="完整冻结用例">Full frozen suite</a>
+     <a id="patch" data-zh="本地补丁">Local patch</a>
+     <a href="../../knolo/runtime-proof/verification.json" data-zh="Knolo 验证与引用">Knolo verification and citations</a>
+    </div>
+   </div>
+  </details>
+  <details>
+   <summary data-zh="查看证据和 SHA-256 摘要">Evidence files and SHA-256 digests</summary>
+   <div>
+    <dl id="hashes"></dl>
+    <div class="links">
+     <a id="packet"></a>
+     <a id="reviewFile" data-zh="复核结果">Agent B review</a>
+     <a id="actionFile" data-zh="Action 输出">Action output</a>
+     <a href="evidence/summary.json" data-zh="原包与补丁汇总">Original and repaired results</a>
+     <a href="evidence/control/negative.json" data-zh="反向测试">Negative controls</a>
+    </div>
+   </div>
+  </details>
+  <details>
+   <summary data-zh="离线验证保存的证据">Verify the saved evidence offline</summary>
+   <div>
+    <p data-zh="使用 Node 24，在可信仓库的根目录联网安装一次锁定的依赖。">Use Node 24 in a trusted checkout. Install the pinned dependencies once from the repository root while online.</p>
+    <pre>npm --prefix knolo ci --ignore-scripts --no-fund --no-audit</pre>
+    <p data-zh="随后可离线验证 Knolo 策略和交接记录。以下命令不会执行两个待测软件包。">Then verify the Knolo policy and the handoff offline. These commands do not run either target package.</p>
+    <pre>npm --prefix knolo run verify:runtime
+node examples/handoff/verify.mjs</pre>
+    <div class="links"><a href="README.md" data-zh="在隔离环境重新运行软件包">Rerun the packages in isolation</a></div>
+   </div>
+  </details>
+ </div>
+ <footer>
+  <p data-zh="两位智能体使用同一模型，分别在独立上下文中工作。只有复核方可以放行。放行范围仅限记录中的测试和运行环境。">The two agents used the same model in separate contexts. Only the reviewer can grant clearance for the recorded checks and runtime.</p>
+  <p data-zh="两个补丁均为本地修复，未作为上游版本发布。">Both repairs were local patches. Neither was published upstream.</p>
+ </footer>
+</main>
+<script>
+const data={"olive":{"name":"strip-comments","version":"2.0.1","repaired":false,"checks":38,"expected":16,"violations":12,"candidate":"829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","packet":"759bbb294b78a8ad53f131007ea465cd4096d25d9e19450a3538a14544725ee3","producer":"FAILED","review":"FAILED","action":"FAILED","direct":{"expected":"/*c*/","actual":"","exit":1},"issue":{"caseIndex":3,"source":"rule:comment-preserve:README:L80","outcome":"WRONG_RESULT"},"actionExit":1},"maple":{"name":"strip-comments","version":"2.0.1","repaired":true,"checks":38,"expected":16,"violations":0,"candidate":"5dec6e32a336a9be05423d1f5a1aa5b8f1257472bbfe15b3360e353a9d994835","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","packet":"d5d9cf52cf3e8ac27df3f0010b5095de9d7f0306b38fddca7c364ecc1911eea9","producer":"HANDOFF","review":"PASSED","action":"PASSED","direct":{"expected":"/*c*/","actual":"/*c*/","exit":0},"issue":null,"actionExit":0},"cedar":{"name":"strip-indent","version":"4.1.1","repaired":false,"checks":59,"expected":19,"violations":6,"candidate":"d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026","suite":"613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6","packet":"ec4407a74c27b4e429970eaa8f5e91eacc62553056fe869098549912860d2eec","producer":"FAILED","review":"FAILED","action":"FAILED","direct":{"expected":"","actual":" ","exit":1},"issue":{"caseIndex":4,"source":"rule:blank-lines:README:L43","outcome":"WRONG_RESULT"},"actionExit":1},"spruce":{"name":"strip-indent","version":"4.1.1","repaired":true,"checks":59,"expected":19,"violations":0,"candidate":"b9cfc3151bcfca55a7404ae3eaf3e3665c1d91a1107157f5d623d9e9c23960ea","suite":"613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6","packet":"26a331cebbe59569a3d4a1a3c03082a23a8027796580a47adb68324d423f5483","producer":"HANDOFF","review":"PASSED","action":"PASSED","direct":{"expected":"","actual":"","exit":0},"issue":null,"actionExit":0}};
+const policy={"profile":"publish","query":"publish candidate","receiptId":"qr_4e76a13ef97647f2b9a82fb1","sha256":"3dd216c939132bdeee4878874ab6a6e2c0bd3d44e0a2c6d2b8117658d41a18fc","stateRoot":"sha256-94fc008e399ce325ce68777acb99442da15b675002ca22560ce04c0a75759c01","objectId":"sha256-522b3c774a9810af7d6cef96cf86fb07ed941b9a27f4ccbea872f2b84c664e21","ruleText":"Run twice. Check an exact value for each called entry and every listed behavior. Block wrong or missing evidence.","minCalls":1,"minExpected":1,"runs":2,"perEntry":true,"required":[{"id":"keep-line","package":"strip-comments","check":{"mode":"require","args":["//update",{"line":false}],"equals":"//update"}},{"id":"strip-block","package":"strip-comments","check":{"mode":"require","args":["/*count*/",{"line":false}],"equals":""}},{"id":"blank-line","package":"strip-indent","check":{"mode":"import","export":"dedent","args":[" "],"equals":""}},{"id":"keep-text","package":"strip-indent","check":{"mode":"import","export":"dedent","args":[" \nalpha\n\t\n"],"equals":"alpha"}},{"id":"indent-depth","package":"strip-indent","check":{"mode":"import","export":"default","args":["\tunicorn\n\t\tcake"],"equals":"unicorn\n\tcake"}}]};
+const scenarios={"olive":{"name":"strip-comments","version":"2.0.1","producer":"FAILED","review":"FAILED","cleared":false,"action":"FAILED","independent":"FAILED","missing":[],"expected":16,"violations":12,"packet":"759bbb294b78a8ad53f131007ea465cd4096d25d9e19450a3538a14544725ee3","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","rows":[{"id":"keep-line","check":{"mode":"require","args":["//update",{"line":false}],"equals":"//update"},"present":true,"actual":""},{"id":"strip-block","check":{"mode":"require","args":["/*count*/",{"line":false}],"equals":""},"present":true,"actual":""}]},"maple":{"name":"strip-comments","version":"2.0.1","producer":"HANDOFF","review":"PASSED","cleared":true,"action":"PASSED","independent":"PASSED","missing":[],"expected":16,"violations":0,"packet":"d5d9cf52cf3e8ac27df3f0010b5095de9d7f0306b38fddca7c364ecc1911eea9","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","rows":[{"id":"keep-line","check":{"mode":"require","args":["//update",{"line":false}],"equals":"//update"},"present":true,"actual":"//update"},{"id":"strip-block","check":{"mode":"require","args":["/*count*/",{"line":false}],"equals":""},"present":true,"actual":""}]},"cedar":{"name":"strip-indent","version":"4.1.1","producer":"FAILED","review":"FAILED","cleared":false,"action":"FAILED","independent":"FAILED","missing":[],"expected":19,"violations":6,"packet":"ec4407a74c27b4e429970eaa8f5e91eacc62553056fe869098549912860d2eec","suite":"613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6","rows":[{"id":"blank-line","check":{"mode":"import","export":"dedent","args":[" "],"equals":""},"present":true,"actual":" "},{"id":"keep-text","check":{"mode":"import","export":"dedent","args":[" \nalpha\n\t\n"],"equals":"alpha"},"present":true,"actual":"alpha"},{"id":"indent-depth","check":{"mode":"import","export":"default","args":["\tunicorn\n\t\tcake"],"equals":"unicorn\n\tcake"},"present":true,"actual":"unicorn\n\tcake"}]},"spruce":{"name":"strip-indent","version":"4.1.1","producer":"HANDOFF","review":"PASSED","cleared":true,"action":"PASSED","independent":"PASSED","missing":[],"expected":19,"violations":0,"packet":"26a331cebbe59569a3d4a1a3c03082a23a8027796580a47adb68324d423f5483","suite":"613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6","rows":[{"id":"blank-line","check":{"mode":"import","export":"dedent","args":[" "],"equals":""},"present":true,"actual":""},{"id":"keep-text","check":{"mode":"import","export":"dedent","args":[" \nalpha\n\t\n"],"equals":"alpha"},"present":true,"actual":"alpha"},{"id":"indent-depth","check":{"mode":"import","export":"default","args":["\tunicorn\n\t\tcake"],"equals":"unicorn\n\tcake"},"present":true,"actual":"unicorn\n\tcake"}]},"olive-gap":{"name":"strip-comments","version":"2.0.1","producer":"UNVERIFIED","review":"UNVERIFIED","cleared":false,"action":"UNVERIFIED","independent":"UNVERIFIED","missing":["keep-line"],"expected":1,"violations":0,"packet":"bd73c33722732c3393a1626d8e137c046afd9f32999ee17a8eef7e9c7f1bce3f","suite":"e6f6ce55c1dc34d0683aedb0024db3f1b7899d7d4257547f8308972e940e6c6e","rows":[{"id":"keep-line","check":{"mode":"require","args":["//update",{"line":false}],"equals":"//update"},"present":false},{"id":"strip-block","check":{"mode":"require","args":["/*count*/",{"line":false}],"equals":""},"present":true,"actual":""}]},"cedar-gap":{"name":"strip-indent","version":"4.1.1","producer":"UNVERIFIED","review":"UNVERIFIED","cleared":false,"action":"UNVERIFIED","independent":"UNVERIFIED","missing":["blank-line"],"expected":2,"violations":0,"packet":"0f27be6b7b8ad78e37c37062ad70da02cb2295c3a406fb8be57ffa1db30d2c2f","suite":"7ce28216d9d9adc303b837eada3cf2f403fbed30f0ead73be273bf08a933737a","rows":[{"id":"blank-line","check":{"mode":"import","export":"dedent","args":[" "],"equals":""},"present":false},{"id":"keep-text","check":{"mode":"import","export":"dedent","args":[" \nalpha\n\t\n"],"equals":"alpha"},"present":true,"actual":"alpha"},{"id":"indent-depth","check":{"mode":"import","export":"default","args":["\tunicorn\n\t\tcake"],"equals":"unicorn\n\tcake"},"present":true,"actual":"unicorn\n\tcake"}]},"changedPacketNewPin":{"name":"strip-comments","version":"2.0.1","producer":"HANDOFF","review":"MISMATCH","cleared":false,"action":"MISMATCH","independent":"ERROR","missing":[],"expected":16,"violations":0,"packet":"e21ca71f3154e4883e25960cee535e1328b129eb637ad9a069b65757aa032340","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","rows":[]}};
+const projects = {
+  'strip-comments': {gap:'olive-gap', original:'olive', repaired:'maple', repin:'changedPacketNewPin'},
+  'strip-indent': {gap:'cedar-gap', original:'cedar', repaired:'spruce'}
+};
+const by = id => document.getElementById(id);
+const t = (en, zh) => document.documentElement.lang === 'en' ? en : zh;
+const translations = document.querySelectorAll('[data-zh]');
+for (const el of translations) el.dataset.en = el.textContent;
+
+function call(check) {
+  const fn = check.export || 'strip';
+  return fn + '(' + check.args.map(arg => JSON.stringify(arg)).join(', ') + ')';
+}
+const observed = row => row.present ? JSON.stringify(row.actual) : t('Not recorded','未记录');
+function render() {
+  const name = document.querySelector('[name=project]:checked').value;
+  const project = projects[name];
+  if (!project.repin && by('repin').checked) by('repair').checked = true;
+  by('repin').disabled = by('repin').parentElement.hidden = !project.repin;
+  const state = document.querySelector('[name=state]:checked').value;
+  const id = project[state];
+  const result = scenarios[id];
+  const changed = state === 'repin';
+  const gap = state === 'gap';
+  const base = data[changed ? project.repaired : gap ? project.original : id];
+  const allow = result.review === 'PASSED' && result.cleared === true &&
+    result.action === 'PASSED' && result.independent === 'PASSED' && result.producer === 'HANDOFF';
+  by('report').classList.toggle('clear',allow);
+  for (const mark of ['mark','stamp']) by(mark).setAttribute('href',allow ? '#allow' : '#stop');
+  by('decision').textContent = allow ? t('Release allowed','允许发布') : t('Release blocked','拦截发布');
+  by('package').textContent = name + '@' + result.version + '  /  ' +
+    (base.repaired ? t('Local repair','本地修复') : t('npm release','npm 发行包'));
+  const {expected, violations, missing, rows} = result;
+  let reason;
+  if (changed) {
+    reason = t('The packet changed after the repair. Even with a new pin, Agent B could not reproduce it.',
+               '修复版的交接包被改写。即使重新固定摘要，智能体 B 仍无法复现这份证据。');
+  } else if (missing.length) {
+    reason = t('The submitted suite omitted a test required by the Knolo publish policy.',
+               '提交的用例遗漏了 Knolo 发布策略要求的关键测试。');
+  } else if (violations) {
+    reason = t(violations + ' of ' + expected + ' values differed. ',expected + ' 个预期值中有 ' + violations + ' 个不符。') +
+      (name === 'strip-comments' ? t('The package removed a comment it should keep.','软件包删除了应当保留的注释。')
+                                : t('The package left whitespace on a blank line.','软件包在空白行留下了空白字符。'));
+  } else if (allow) {
+    reason = t('All ' + expected + ' expected values matched on the same suite. Agent B confirmed the local fix.',
+               '使用同一套用例，全部 ' + expected + ' 个预期值均吻合。智能体 B 确认了本地修复。');
+  } else {
+    reason = t('The recorded evidence did not satisfy all release conditions.','这份证据未满足全部发布条件。');
+  }
+  by('reason').textContent = reason;
+  for (const field of ['producer','review','independent','action']) {
+    by(field).textContent = by(field).dataset.result = result[field];
+  }
+  by('example').hidden = changed;
+  by('control').hidden = !changed;
+  if (!changed) {
+    const row = rows.find(r => !r.present) || rows.find(r => r.actual !== r.check.equals) || rows[0];
+    by('call').textContent = call(row.check);
+    by('expect').textContent = JSON.stringify(row.check.equals);
+    by('actual').textContent = observed(row);
+    by('hint').textContent = !row.present ? '' : row.actual === ' ' ? t('one space','一个空格') :
+      row.actual === '' ? t('empty string','空字符串') : '';
+    by('actual').classList.toggle('match',row.present && row.actual === row.check.equals);
+  }
+  by('rule').textContent = t('Each agent runs the suite ' + policy.runs + ' times. The publish policy requires these exact calls and return values.',
+                             '每个智能体运行 ' + policy.runs + ' 轮。发布策略要求核对以下调用与返回值。');
+  by('checks').replaceChildren();
+  for (const {id, check} of policy.required.filter(item => item.package === name)) {
+    const row = rows.find(r => r.id === id);
+    const item = document.createElement('li');
+    const code = document.createElement('code');
+    item.textContent = id + ' · ' + check.mode;
+    code.textContent = call(check) + '   ' + t('Expected ','预期 ') + JSON.stringify(check.equals) +
+      (row ? '   ' + t('Actual ','实际 ') + observed(row) : '');
+    item.append(code);
+    by('checks').append(item);
+  }
+  by('suite').href = 'suites/' + name + (gap ? '-gap' : '') + '.json';
+  by('suite').textContent = gap ? t('Submitted partial suite','已提交的部分用例') : t('Full frozen suite','完整冻结用例');
+  by('patch').href = 'evidence/' + name + '.patch';
+  by('hashes').replaceChildren();
+  const hashes = [
+    [t('Candidate','候选包'),base.candidate],
+    [gap ? t('Partial suite','部分用例') : t('Full frozen suite','完整冻结用例'),result.suite],
+    [t('Packet','交接包'),result.packet],
+    [t('Knolo query','Knolo 查询'),policy.query],
+    [t('Receipt','回执'),policy.receiptId],
+    [t('Policy image','策略镜像'),policy.sha256],
+    [t('State root','状态根'),policy.stateRoot]
+  ];
+  for (const [label,value] of hashes) {
+    if (!value) continue;
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = value;
+    by('hashes').append(dt,dd);
+  }
+  by('packet').hidden = changed;
+  by('packet').textContent = t('Agent A packet','智能体 A 的交接包');
+  by('packet').href = 'evidence/send/' + id + '.packet.json';
+  by('reviewFile').hidden = by('actionFile').hidden = changed;
+  by('reviewFile').href = 'evidence/review/' + id + '.json';
+  by('actionFile').href = 'evidence/review/' + id + '.action.json';
+}
+by('language').onclick = () => {
+  document.documentElement.lang = t('zh-CN','en');
+  for (const el of translations) el.textContent = t(el.dataset.en,el.dataset.zh);
+  by('language').querySelector('span').lang = t('zh-CN','en');
+  document.title = 'ProofShip 0.9 · ' + document.querySelector('h1').textContent;
+  render();
+};
+for (const input of document.querySelectorAll('input')) input.onchange = render;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+name: ProofShip preflight
+description: Check archive entries and digests, optionally run a trusted npm contract or compare two versions.
+inputs:
+  archive:
+    description: One literal path to an npm .tgz or .tar.gz, .whl or .zip file.
+    required: true
+  required:
+    description: Exact case-sensitive paths inside the archive, one per line. Required for ZIP and wheel files.
+    required: false
+  expected-sha256:
+    description: Trusted lowercase SHA-256 of the tested archive. Omit for a presence check only.
+    required: false
+    default: 'unpinned'
+  runtime-contract:
+    description: Opt in to executing trusted, self-contained npm code using a reviewed JSON contract. Requires expected-sha256.
+    required: false
+    default: 'disabled'
+  baseline:
+    description: Trusted baseline npm archive for a two-version comparison. Supply both digests and suite.
+    required: false
+    default: 'disabled'
+  baseline-sha256:
+    description: Pinned SHA-256 of the approved baseline archive.
+    required: false
+    default: 'disabled'
+  suite:
+    description: Reviewed suite with actual calls for a comparison or an independent Knolo review.
+    required: false
+    default: 'disabled'
+  suite-sha256:
+    description: Independently approved suite SHA-256 for a Knolo review.
+    required: false
+    default: 'disabled'
+  knolo-proof:
+    description: Directory containing the pinned runtime image and the publish query receipt. Requires all review inputs.
+    required: false
+    default: 'disabled'
+  packet:
+    description: Handoff packet to reproduce independently against the approved candidate.
+    required: false
+    default: 'disabled'
+  packet-sha256:
+    description: Trusted SHA-256 of the sender packet.
+    required: false
+    default: 'disabled'
+outputs:
+  stage:
+    description: Review stage for a handoff, otherwise empty.
+  profile:
+    description: Knolo policy for a handoff review, otherwise empty.
+  cleared:
+    description: Only a fresh publish review can return true.
+  packet-sha256:
+    description: SHA-256 of the reconstructed packet when available.
+  verdict:
+    description: PRESENT succeeds for file checks, PASSED for runtime or publish review and UNCHANGED for comparisons. Other verdicts block.
+  sha256:
+    description: SHA-256 of the archive bytes, empty on error.
+  missing-count:
+    description: Number of checked paths missing from the archive.
+  skipped-count:
+    description: Number of package declarations that could not be checked.
+runs:
+  using: node24
+  main: dist/proofship.cjs

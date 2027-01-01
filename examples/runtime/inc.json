@@ -1,0 +1,16 @@
+{
+  "package": "semver",
+  "checks": [
+    {
+      "mode": "require",
+      "export": "inc",
+      "args": [
+        "3.0.0-alpha.beta.5.4",
+        "prerelease",
+        false,
+        "alpha.beta"
+      ],
+      "equals": "3.0.0-alpha.beta.5.5"
+    }
+  ]
+}

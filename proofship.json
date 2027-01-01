@@ -1,0 +1,6 @@
+{
+  "inputs": ["examples/cuefit/src"],
+  "test": ["node", "--test", "examples/cuefit/src/test.mjs"],
+  "build": ["node", "examples/cuefit/src/build.mjs", "{out}"],
+  "smoke": ["node", "examples/cuefit/src/smoke.mjs", "{out}"]
+}

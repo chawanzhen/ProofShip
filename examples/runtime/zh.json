@@ -1,0 +1,13 @@
+{
+  "package": "camelcase",
+  "checks": [
+    {
+      "mode": "import",
+      "export": "default",
+      "args": [
+        "用户Id"
+      ],
+      "equals": "用户Id"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "expected": "/*c*/",
+  "actual": "/*c*/",
+  "exit": 0
+}

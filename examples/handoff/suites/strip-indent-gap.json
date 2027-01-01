@@ -1,0 +1,25 @@
+{
+  "schema": "proofship.suite.v1",
+  "package": "strip-indent",
+  "baselineSha256": "4d5e21cd9bb79c88fb7bf3afe9fbd17a345f15b7fc134247682a6e369d1644e7",
+  "checks": [
+    {
+      "mode": "import",
+      "args": [
+        "\tunicorn\n\t\tcake"
+      ],
+      "source": "README:L26",
+      "export": "default",
+      "equals": "unicorn\n\tcake"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \nalpha\n\t\n"
+      ],
+      "equals": "alpha",
+      "source": "rule:blank-control:README:L43"
+    }
+  ]
+}

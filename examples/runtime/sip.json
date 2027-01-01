@@ -1,0 +1,9 @@
+{
+  "package": "sip.js",
+  "checks": [
+    {
+      "mode": "import",
+      "export": "Web"
+    }
+  ]
+}

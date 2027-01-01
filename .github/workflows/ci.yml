@@ -1,0 +1,49 @@
+name: ProofShip
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: npm --prefix knolo ci --ignore-scripts --no-audit --no-fund
+      - name: Verify receipts, audit saved handoffs and rebuild the runtime pack
+        run: node scripts/judge.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run demo
+      - run: npm run check:bundle
+      - name: Verify the release candidate
+        id: pack
+        shell: pwsh
+        run: |
+          $result = npm run --silent gate | ConvertFrom-Json
+          if ($LASTEXITCODE -or $result.verdict -ne 'PASS') { throw 'Release gate failed' }
+          "archive=$($result.candidate)" >> $env:GITHUB_OUTPUT
+      - uses: ./
+        with:
+          archive: ${{ steps.pack.outputs.archive }}
+          required: |
+            dist/proofship.cjs
+            integrations/codex/proofship/SKILL.md
+            integrations/claude/proofship/SKILL.md
+      - run: npm --prefix knolo run demo
+      - run: npm run demo -- --knolo
+      - run: python -B examples/python-site/verify.py
+      - run: python -B examples/blind/generate_decimal.py examples/blind/pins.json "${{ runner.temp }}/decimal-suites"
+      - run: node scripts/showcase.mjs --verify
+      - run: npm run selfcheck

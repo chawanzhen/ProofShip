@@ -1,0 +1,6 @@
+{
+  "inputs": ["data.json", "render.mjs", "viewer.js", "style.css", "validate.mjs", "check.mjs"],
+  "test": ["node", "validate.mjs"],
+  "build": ["node", "render.mjs", "{out}"],
+  "smoke": ["node", "check.mjs", "{out}"]
+}

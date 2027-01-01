@@ -1,0 +1,334 @@
+{
+  "schema": "proofship.suite.v1",
+  "package": "strip-comments",
+  "baselineSha256": "38e804e35c49de493182a2f9679a6ef137e3d3ff05bb109bf6abbd0a581870fa",
+  "checks": [
+    {
+      "mode": "require",
+      "source": "manifest:root"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "const foo = \"bar\";// this is a comment\n /* me too */"
+      ],
+      "source": "README:L62"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "//update",
+        {
+          "line": false
+        }
+      ],
+      "equals": "//update",
+      "source": "rule:comment-preserve:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/",
+        {
+          "line": false
+        }
+      ],
+      "equals": "",
+      "source": "rule:comment-strip:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/n += 2;//update",
+        {
+          "line": false
+        }
+      ],
+      "equals": "n += 2;//update",
+      "source": "rule:comment-only:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "n += 2;/*count*/tick();//update",
+        {
+          "line": false
+        }
+      ],
+      "equals": "n += 2;tick();//update",
+      "source": "rule:comment-only:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "tick();//update",
+        {
+          "line": false
+        }
+      ],
+      "equals": "tick();//update",
+      "source": "rule:comment-preserve:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "tick();/*count*/",
+        {
+          "line": false
+        }
+      ],
+      "equals": "tick();",
+      "source": "rule:comment-strip:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/tick();n += 2;//update",
+        {
+          "line": false
+        }
+      ],
+      "equals": "tick();n += 2;//update",
+      "source": "rule:comment-only:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "tick();n += 2;/*count*/tick();//update",
+        {
+          "line": false
+        }
+      ],
+      "equals": "tick();n += 2;tick();//update",
+      "source": "rule:comment-only:README:L80"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/",
+        {
+          "block": false
+        }
+      ],
+      "equals": "/*count*/",
+      "source": "rule:comment-preserve:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "//update",
+        {
+          "block": false
+        }
+      ],
+      "equals": "",
+      "source": "rule:comment-strip:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/n += 2;//update",
+        {
+          "block": false
+        }
+      ],
+      "equals": "/*count*/n += 2;",
+      "source": "rule:comment-only:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "n += 2;/*count*/tick();//update",
+        {
+          "block": false
+        }
+      ],
+      "equals": "n += 2;/*count*/tick();",
+      "source": "rule:comment-only:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "tick();/*count*/",
+        {
+          "block": false
+        }
+      ],
+      "equals": "tick();/*count*/",
+      "source": "rule:comment-preserve:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "tick();//update",
+        {
+          "block": false
+        }
+      ],
+      "equals": "tick();",
+      "source": "rule:comment-strip:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/tick();n += 2;//update",
+        {
+          "block": false
+        }
+      ],
+      "equals": "/*count*/tick();n += 2;",
+      "source": "rule:comment-only:README:L81"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "tick();n += 2;/*count*/tick();//update",
+        {
+          "block": false
+        }
+      ],
+      "equals": "tick();n += 2;/*count*/tick();",
+      "source": "rule:comment-only:README:L81"
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        ""
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "Hello World"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "用户Id"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "foo-BAZ_42"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "Δοκιμή ΣΟΣ"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "XMLHttpRequest2"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "élan"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "İstanbul Straße"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        " a\t b\nC "
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "😀𝒜𝟘"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "A&B <x> \"double\" 'single'"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "&amp; &#65; &copy;"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "A B"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "中文ABC123"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "12.3"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "foo.bar/baz"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "a--b__c"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "coöperate"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "👩‍💻task"
+      ]
+    },
+    {
+      "mode": "require",
+      "source": "boundary:README:L62",
+      "args": [
+        "0"
+      ]
+    }
+  ]
+}

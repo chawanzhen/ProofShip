@@ -1,0 +1,12 @@
+{
+  "node": "v24.15.0",
+  "uid": 65534,
+  "arch": "x64",
+  "os": "linux",
+  "exit": 0,
+  "interfaces": [
+    "lo"
+  ],
+  "toolSha256": "2a607aab87cd7a07dcdff640be2ea7338a1238d151e7fe53fd93efeb36fb52ec",
+  "approvedInputs": "7ce3baf9a2a41a4170b893a32d0c67980368bb5f3ac279c3fdd3ebbd4f60eb40"
+}

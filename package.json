@@ -1,0 +1,45 @@
+{
+  "name": "proofship-local",
+  "version": "0.15.1",
+  "description": "Check a release ZIP or folder against the actual output of a tested build, offline.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "files": [
+    "bin", "src", "inspect", "Open-ProofShip.cmd", "README.zh-CN.md", "docs", "index.html",
+    "knolo/*.mjs", "knolo/package.json", "knolo/package-lock.json", "knolo/README.md",
+    "knolo/rules", "knolo/proof", "knolo/runtime-rules", "knolo/runtime-proof", "tests", "examples", "scripts", "showcase",
+    "proofship.json", "package.recipe.json", "action.yml", "dist", "integrations"
+  ],
+  "bin": {
+    "proofship": "bin/proofship.mjs"
+  },
+  "engines": {
+    "node": ">=22.2.0"
+  },
+  "scripts": {
+    "test": "node --test tests/flow.test.mjs tests/payload.test.mjs tests/inspect.test.mjs tests/npm-archive.test.mjs tests/cli-inspect.test.mjs tests/serve.test.mjs tests/preflight.test.mjs tests/runtime.test.mjs tests/readme.test.mjs tests/diff.test.mjs tests/invocation.test.mjs tests/precision.test.mjs tests/context.test.mjs tests/derived.test.mjs tests/evidence-rules.test.mjs tests/value-rules.test.mjs tests/reproduce.test.mjs tests/priority.test.mjs tests/handoff.test.mjs tests/aliases.test.mjs tests/sync.test.mjs tests/requirements.test.mjs tests/learn.test.mjs tests/boundaries.test.mjs tests/oracles.test.mjs tests/readme-results.test.mjs tests/explore.test.mjs tests/docs-expectations.test.mjs tests/followups.test.mjs tests/references.test.mjs tests/feedback-policy.test.mjs tests/instrument.test.mjs tests/guidance.test.mjs tests/scenarios.test.mjs tests/consumers.test.mjs tests/constraints.test.mjs tests/trace.test.mjs tests/text.test.mjs tests/math.test.mjs tests/risk.test.mjs",
+    "test:proof": "node --test tests/independent.test.mjs tests/audit.test.mjs tests/auto.test.mjs knolo/test.mjs",
+    "connect": "node scripts/connect.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "check:bundle": "node scripts/bundle.mjs --check",
+    "inspect": "node bin/proofship.mjs inspect",
+    "start": "node bin/proofship.mjs serve --open",
+    "gate": "node scripts/package.mjs",
+    "field": "node examples/field/replay.mjs",
+    "selfcheck": "node bin/proofship.mjs rebuild showcase/index.html --recipe showcase/recipe.json --policy release",
+    "demo": "node scripts/demo.mjs",
+    "showcase": "node scripts/showcase.mjs && node showcase/render.mjs"
+  },
+  "dependencies": {
+    "acorn": "8.15.0",
+    "semver": "7.7.3",
+    "tar": "8.2.3",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "strip-comments": {
+    "version": "2.0.1",
+    "originalSha256": "829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17",
+    "repairedSha256": "5dec6e32a336a9be05423d1f5a1aa5b8f1257472bbfe15b3360e353a9d994835",
+    "oldVersion": "2.0.0",
+    "url": "https://registry.npmjs.org/strip-comments/-/strip-comments-2.0.1.tgz",
+    "oldUrl": "https://registry.npmjs.org/strip-comments/-/strip-comments-2.0.0.tgz",
+    "baselineSha256": "38e804e35c49de493182a2f9679a6ef137e3d3ff05bb109bf6abbd0a581870fa",
+    "suiteSha256": "73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9"
+  },
+  "strip-indent": {
+    "version": "4.1.1",
+    "originalSha256": "d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026",
+    "repairedSha256": "b9cfc3151bcfca55a7404ae3eaf3e3665c1d91a1107157f5d623d9e9c23960ea",
+    "oldVersion": "4.1.0",
+    "url": "https://registry.npmjs.org/strip-indent/-/strip-indent-4.1.1.tgz",
+    "oldUrl": "https://registry.npmjs.org/strip-indent/-/strip-indent-4.1.0.tgz",
+    "baselineSha256": "4d5e21cd9bb79c88fb7bf3afe9fbd17a345f15b7fc134247682a6e369d1644e7",
+    "suiteSha256": "613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6"
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ProofShip · 交付包检查</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark"></span>ProofShip</div>
+    <span id="edition" data-en="Local inspector">本机检查</span>
+    <button id="language" lang="en">English</button>
+  </header>
+  <main>
+    <h1 data-en="What’s missing from your package?">交付包里少了哪些文件？</h1>
+    <p id="intro" data-en="Drop an npm package to check its entry points automatically. For ZIP and wheel files, enter the paths you expect.">拖入 npm 包，自动检查入口文件。检查 ZIP 或 wheel 时，请填写预期的文件路径。</p>
+    <form>
+      <input id="file" type="file" accept=".tgz,.tar.gz,.zip,.whl" hidden>
+      <button id="drop" type="button">
+        <svg viewBox="0 0 100 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 24 50 6 86 24 50 42Z" fill="#314f51"/>
+          <path d="M14 24 50 42V79L14 61Z" fill="#264044"/>
+          <path d="M50 42 86 24V61L50 79Z" fill="#1c3037"/>
+          <path d="M27 17.5 63 35.5V49L73 44V30.5L37 12.5Z" fill="currentColor"/>
+          <path d="M22 49 34 55M22 55 29 58.5" stroke="white"/>
+        </svg>
+        <strong id="filename">把文件拖到这里</strong>
+        <code>.tgz · .tar.gz · .zip · .whl</code>
+        <span id="pick">选择文件</span>
+      </button>
+      <div class="settings">
+        <div class="row">
+          <label for="paths" id="label">要检查的文件</label>
+          <code id="format">ZIP / WHL</code>
+        </div>
+        <p id="hint">从压缩包根目录开始写，每行一个相对路径，区分大小写。</p>
+        <textarea id="paths" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint"></textarea>
+        <button id="check" disabled>开始检查</button>
+      </div>
+    </form>
+    <p id="error" role="alert"></p>
+    <div role="status" id="status" class="sr-only"></div>
+    <section id="report" hidden>
+      <div class="row">
+        <h2><span id="count"></span><code id="verdict"></code></h2>
+        <div class="row">
+          <button id="copy">复制 JSON</button>
+          <button id="save" data-en="Save JSON">保存 JSON</button>
+        </div>
+      </div>
+      <p id="meta"></p>
+      <ul id="skipped"></ul>
+      <ul id="targets"></ul>
+      <p class="digest">SHA-256 <code id="sha256"></code></p>
+    </section>
+  </main>
+  <footer data-en="Up to 32 MiB per archive. ProofShip checks paths on this computer. It does not run code or verify release readiness.">单个压缩包最大 32 MiB。仅在本机检查文件路径，不运行包内代码。文件齐全不代表通过发布验收。</footer>
+</body>
+</html>

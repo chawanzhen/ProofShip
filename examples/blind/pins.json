@@ -1,0 +1,262 @@
+[
+  {
+    "name": "pretty-bytes",
+    "baseline": {
+      "version": "7.1.3",
+      "url": "https://registry.npmjs.org/pretty-bytes/-/pretty-bytes-7.1.3.tgz",
+      "sha256": "6064483f167afa7016da07c73aea17cc153c6f86bda94c9e48647b78ffa1a7ef"
+    },
+    "candidate": {
+      "version": "7.2.0",
+      "url": "https://registry.npmjs.org/pretty-bytes/-/pretty-bytes-7.2.0.tgz",
+      "sha256": "eded91041d703662aeeb69d0e160ef94dd76b6d4797a1c40ea80747f6b63bc49"
+    }
+  },
+  {
+    "name": "filesize",
+    "baseline": {
+      "version": "11.0.43",
+      "url": "https://registry.npmjs.org/filesize/-/filesize-11.0.43.tgz",
+      "sha256": "d5fbf73aa194a23f6ac7add2698599d8fef93e9e778eb4e6242dde9d5aa5b492"
+    },
+    "candidate": {
+      "version": "11.0.44",
+      "url": "https://registry.npmjs.org/filesize/-/filesize-11.0.44.tgz",
+      "sha256": "aae331dd1aae3df764b4d0523a51a2019a5547de6911303dbfc7e4579d4a6e72"
+    }
+  },
+  {
+    "name": "parse-ms",
+    "baseline": {
+      "version": "4.0.0",
+      "url": "https://registry.npmjs.org/parse-ms/-/parse-ms-4.0.0.tgz",
+      "sha256": "abbc7e193f7bcd9d26f9fe994f846ee3fb442b0ec215e7f61fa1080a29b7fb68"
+    },
+    "candidate": {
+      "version": "5.0.0",
+      "url": "https://registry.npmjs.org/parse-ms/-/parse-ms-5.0.0.tgz",
+      "sha256": "d986d3649bdb13e04a5e9efee6e6dc4bf6ec757c3ddf8ceba9735b494df033e0"
+    }
+  },
+  {
+    "name": "ms",
+    "baseline": {
+      "version": "2.1.2",
+      "url": "https://registry.npmjs.org/ms/-/ms-2.1.2.tgz",
+      "sha256": "1157a6e30d3ffe1b9fcaf3a39caf159f8dc981199a3380c78ddd89f73bcefb48"
+    },
+    "candidate": {
+      "version": "2.1.3",
+      "url": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "sha256": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6"
+    }
+  },
+  {
+    "name": "bytes",
+    "baseline": {
+      "version": "3.1.1",
+      "url": "https://registry.npmjs.org/bytes/-/bytes-3.1.1.tgz",
+      "sha256": "c102b4cc428564c9662240370438cf0d1fb054bf36c87c40de587aa79955abdc"
+    },
+    "candidate": {
+      "version": "3.1.2",
+      "url": "https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz",
+      "sha256": "835e37ad5a40da45eaed6e32d99847627a15b2a4671741182521fe48dee3c581"
+    }
+  },
+  {
+    "name": "humanize-duration",
+    "baseline": {
+      "version": "3.36.0",
+      "url": "https://registry.npmjs.org/humanize-duration/-/humanize-duration-3.36.0.tgz",
+      "sha256": "d57dee36ae88ceccd810b73908c9f9af49263035d907095526743e234651d041"
+    },
+    "candidate": {
+      "version": "3.36.1",
+      "url": "https://registry.npmjs.org/humanize-duration/-/humanize-duration-3.36.1.tgz",
+      "sha256": "ad27e1981e57ff63f1030616f7d94a312be33ccc830e5d040be144bcc936b23e"
+    }
+  },
+  {
+    "name": "change-case",
+    "baseline": {
+      "version": "5.4.3",
+      "url": "https://registry.npmjs.org/change-case/-/change-case-5.4.3.tgz",
+      "sha256": "f6b846af2af9e45d111a85f40a5e70f17ff84110610745f64746d1a215f08acc"
+    },
+    "candidate": {
+      "version": "5.4.4",
+      "url": "https://registry.npmjs.org/change-case/-/change-case-5.4.4.tgz",
+      "sha256": "8fd13538849edf6d6756d65690913ba7ae03ecab99bbf2d3e2a95b95957975ab"
+    }
+  },
+  {
+    "name": "scule",
+    "baseline": {
+      "version": "1.2.0",
+      "url": "https://registry.npmjs.org/scule/-/scule-1.2.0.tgz",
+      "sha256": "4f7aacfae43cda483f084b00f078e5dac43aba531d622ba409e4cf9c61f9f5f0"
+    },
+    "candidate": {
+      "version": "1.3.0",
+      "url": "https://registry.npmjs.org/scule/-/scule-1.3.0.tgz",
+      "sha256": "900aa1856e902a53de587ba5e302e188b060ddc854691610045e3c2a8b01f8d7"
+    }
+  },
+  {
+    "name": "case-anything",
+    "baseline": {
+      "version": "3.1.6",
+      "url": "https://registry.npmjs.org/case-anything/-/case-anything-3.1.6.tgz",
+      "sha256": "71fa00ae13688f348c7d92428cf869e655881c70537cac34664e5d1bfb0de4fd"
+    },
+    "candidate": {
+      "version": "3.1.7",
+      "url": "https://registry.npmjs.org/case-anything/-/case-anything-3.1.7.tgz",
+      "sha256": "c52e8228a22d212c4959131fcfbf2f6cb9b897f0e710d1fa3eac57e21787f0ca"
+    }
+  },
+  {
+    "name": "title-case",
+    "baseline": {
+      "version": "4.3.1",
+      "url": "https://registry.npmjs.org/title-case/-/title-case-4.3.1.tgz",
+      "sha256": "dac041a0483a4cfc6160240f663c2405fbd30dd1cef07f5299cb13fb45ca6954"
+    },
+    "candidate": {
+      "version": "4.3.2",
+      "url": "https://registry.npmjs.org/title-case/-/title-case-4.3.2.tgz",
+      "sha256": "6ed9eb12b315e1360a19ae270dc11ba54f2a70ce70714a10d2a49db04eace649"
+    }
+  },
+  {
+    "name": "slugify",
+    "baseline": {
+      "version": "1.6.8",
+      "url": "https://registry.npmjs.org/slugify/-/slugify-1.6.8.tgz",
+      "sha256": "3bcc7d0268aacd48f7876d2b9c2cc7e3fa3f0ebe6785cf89f79a3c4b2ac3a3b3"
+    },
+    "candidate": {
+      "version": "1.6.9",
+      "url": "https://registry.npmjs.org/slugify/-/slugify-1.6.9.tgz",
+      "sha256": "19ab247286f687aa8803b3615eab0779f517904ec96298e5005ff4de77ff9948"
+    }
+  },
+  {
+    "name": "speakingurl",
+    "baseline": {
+      "version": "14.0.0",
+      "url": "https://registry.npmjs.org/speakingurl/-/speakingurl-14.0.0.tgz",
+      "sha256": "8e3fa1cf6c075d3be9fe801db62c64901a99507e7f004cd62351a77dbd88e6a6"
+    },
+    "candidate": {
+      "version": "14.0.1",
+      "url": "https://registry.npmjs.org/speakingurl/-/speakingurl-14.0.1.tgz",
+      "sha256": "e82f6a09b4ec30b0ec15dba84d817f8027a463d5f7a35d0362631251426c1973"
+    }
+  },
+  {
+    "name": "html-escaper",
+    "baseline": {
+      "version": "3.0.2",
+      "url": "https://registry.npmjs.org/html-escaper/-/html-escaper-3.0.2.tgz",
+      "sha256": "210e9825b87980f0dfb50f26e4b04bfe8af9d53c0bc488e46b66f00f7fb07835"
+    },
+    "candidate": {
+      "version": "3.0.3",
+      "url": "https://registry.npmjs.org/html-escaper/-/html-escaper-3.0.3.tgz",
+      "sha256": "19c5627ca8032d56a0ddbf2c80132ee8f5ab257161e3767b608cb5e3b96dd109"
+    }
+  },
+  {
+    "name": "he",
+    "baseline": {
+      "version": "1.2.0",
+      "url": "https://registry.npmjs.org/he/-/he-1.2.0.tgz",
+      "sha256": "777a7c030c1b6c0bbe8638136dcc5cedbb36b1082f821b06648de5d7d11c1b68"
+    },
+    "candidate": {
+      "version": "2.0.0",
+      "url": "https://registry.npmjs.org/he/-/he-2.0.0.tgz",
+      "sha256": "44fc3284c2f2a851de91f8f1c69e4d5e67ad1c46ba67bce214f2be4316d7bf74"
+    }
+  },
+  {
+    "name": "html-entities",
+    "baseline": {
+      "version": "2.6.2",
+      "url": "https://registry.npmjs.org/html-entities/-/html-entities-2.6.2.tgz",
+      "sha256": "940dcff82115192e7ed225310eb3149f6943c4cf282b9a20fe66d4af8c50cc1f"
+    },
+    "candidate": {
+      "version": "2.6.3",
+      "url": "https://registry.npmjs.org/html-entities/-/html-entities-2.6.3.tgz",
+      "sha256": "0365b9c85d0a3952350b0c1ad090967786761a64078ed9e5530bbca5576260e9"
+    }
+  },
+  {
+    "name": "entities",
+    "baseline": {
+      "version": "8.1.0",
+      "url": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
+      "sha256": "e9a27d66db0d0a6f2d76454219d94f5729ae2a29f08ab06c92e5f6eaa37cbe68"
+    },
+    "candidate": {
+      "version": "9.0.0",
+      "url": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+      "sha256": "f93f36ae30dbc07243b5ca8e060dee3713fc60968a9475715606c54fa48b48d9"
+    }
+  },
+  {
+    "name": "number-precision",
+    "baseline": {
+      "version": "1.5.2",
+      "url": "https://registry.npmjs.org/number-precision/-/number-precision-1.5.2.tgz",
+      "sha256": "fa6f7d4e1543ed51c17474e863c5a0c4a78730013b9d35a9704abfe66bbeae26"
+    },
+    "candidate": {
+      "version": "1.6.0",
+      "url": "https://registry.npmjs.org/number-precision/-/number-precision-1.6.0.tgz",
+      "sha256": "eb708842939288313e29e7d3e699f3001407f6df91f22cce3b884ce19638c7d2"
+    }
+  },
+  {
+    "name": "round-to",
+    "baseline": {
+      "version": "8.0.0",
+      "url": "https://registry.npmjs.org/round-to/-/round-to-8.0.0.tgz",
+      "sha256": "19c9c2f48bc9a85b444c869ff36974cfddb7901f0c611beae28824d395cb2d5c"
+    },
+    "candidate": {
+      "version": "8.0.1",
+      "url": "https://registry.npmjs.org/round-to/-/round-to-8.0.1.tgz",
+      "sha256": "ef938a90cc46baf0804baf1956458591382b85a28dadd7fe41a1b7b49d44d94c"
+    }
+  },
+  {
+    "name": "d3-format",
+    "baseline": {
+      "version": "3.1.2",
+      "url": "https://registry.npmjs.org/d3-format/-/d3-format-3.1.2.tgz",
+      "sha256": "5bc80e685f5707846d9405e8fd7aec4425960d83cc98200bb94d64d6e6f63c10"
+    },
+    "candidate": {
+      "version": "3.1.3",
+      "url": "https://registry.npmjs.org/d3-format/-/d3-format-3.1.3.tgz",
+      "sha256": "ea7eb24446771f1c68657185b831b4e0aa157b92adc5b9bb19bbe5cfcb7e30bb"
+    }
+  },
+  {
+    "name": "pluralize",
+    "baseline": {
+      "version": "7.0.0",
+      "url": "https://registry.npmjs.org/pluralize/-/pluralize-7.0.0.tgz",
+      "sha256": "2ff2992191c8ffeef83202f401a07dca56736c9ba2b87e837368b3135165fc17"
+    },
+    "candidate": {
+      "version": "8.0.0",
+      "url": "https://registry.npmjs.org/pluralize/-/pluralize-8.0.0.tgz",
+      "sha256": "984464a74e8a33c18d2760e162533a68eb772574b0816918f738e2b27ef5b695"
+    }
+  }
+]

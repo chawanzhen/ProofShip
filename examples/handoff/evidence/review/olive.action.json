@@ -1,0 +1,13 @@
+{
+  "exit": 1,
+  "outputs": {
+    "stage": "review",
+    "profile": "publish",
+    "cleared": "false",
+    "packet-sha256": "759bbb294b78a8ad53f131007ea465cd4096d25d9e19450a3538a14544725ee3",
+    "verdict": "FAILED",
+    "sha256": "829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17",
+    "missing-count": "0",
+    "skipped-count": "0"
+  }
+}

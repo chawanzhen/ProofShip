@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    "action.yml", "dist", "integrations", "index.html",
+    "bin", "src", "inspect", "Open-ProofShip.cmd", "docs", "README.md", "README.zh-CN.md", "LICENSE",
+    "knolo/build.mjs", "knolo/index.mjs", "knolo/replay.mjs", "knolo/runtime-policy.mjs", "knolo/independent.mjs", "knolo/verify.mjs", "knolo/local.mjs", "knolo/test.mjs",
+    "knolo/README.md", "knolo/package.json", "knolo/package-lock.json", "knolo/rules", "knolo/proof", "knolo/runtime-rules", "knolo/runtime-proof",
+    "tests", "examples", "scripts", "showcase", "proofship.json", "package.json", "package-lock.json"
+  ],
+  "test": ["node", "--test", "tests/flow.test.mjs", "tests/payload.test.mjs", "tests/inspect.test.mjs", "tests/cli-inspect.test.mjs", "tests/serve.test.mjs", "tests/npm-archive.test.mjs", "tests/preflight.test.mjs", "tests/runtime.test.mjs", "tests/readme.test.mjs", "tests/diff.test.mjs", "tests/invocation.test.mjs", "tests/precision.test.mjs", "tests/context.test.mjs", "tests/derived.test.mjs", "tests/evidence-rules.test.mjs", "tests/value-rules.test.mjs", "tests/reproduce.test.mjs", "tests/priority.test.mjs", "tests/handoff.test.mjs", "tests/aliases.test.mjs", "tests/sync.test.mjs", "tests/requirements.test.mjs", "tests/learn.test.mjs", "tests/boundaries.test.mjs", "tests/oracles.test.mjs", "tests/readme-results.test.mjs", "tests/explore.test.mjs", "tests/docs-expectations.test.mjs", "tests/followups.test.mjs", "tests/references.test.mjs", "tests/feedback-policy.test.mjs", "tests/instrument.test.mjs", "tests/guidance.test.mjs", "tests/scenarios.test.mjs", "tests/consumers.test.mjs", "tests/constraints.test.mjs", "tests/trace.test.mjs", "tests/text.test.mjs", "tests/math.test.mjs", "tests/risk.test.mjs", "tests/auto.test.mjs", "tests/independent.test.mjs", "tests/audit.test.mjs", "knolo/test.mjs"],
+  "build": ["node", "scripts/package.mjs", "pack", "{out}"],
+  "smoke": ["node", "scripts/package.mjs", "inspect", "{out}"]
+}

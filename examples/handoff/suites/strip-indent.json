@@ -1,0 +1,494 @@
+{
+  "schema": "proofship.suite.v1",
+  "package": "strip-indent",
+  "baselineSha256": "4d5e21cd9bb79c88fb7bf3afe9fbd17a345f15b7fc134247682a6e369d1644e7",
+  "checks": [
+    {
+      "mode": "import",
+      "source": "manifest:root"
+    },
+    {
+      "mode": "import",
+      "args": [
+        "\tunicorn\n\t\tcake"
+      ],
+      "source": "README:L26",
+      "export": "default",
+      "equals": "unicorn\n\tcake"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        ""
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " "
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\t"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \t"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "  \n\t"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\t\r\n "
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\n \t\n  "
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \nalpha\n\t"
+      ],
+      "equals": "alpha",
+      "source": "rule:blank-control:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \nalpha\n\nbeta\n\t"
+      ],
+      "equals": "alpha\n\nbeta",
+      "source": "rule:blank-control:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\t\n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \t\n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "  \n\t\n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\t\r\n \n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        "\n \t\n  \n"
+      ],
+      "equals": "",
+      "source": "rule:blank-lines:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \nalpha\n\t\n"
+      ],
+      "equals": "alpha",
+      "source": "rule:blank-control:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "args": [
+        " \nalpha\n\nbeta\n\t\n"
+      ],
+      "equals": "alpha\n\nbeta",
+      "source": "rule:blank-control:README:L43"
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "types:index.d.ts#stripIndent",
+      "args": [
+        "Hello World"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "types:index.d.ts#dedent",
+      "args": [
+        "Hello World"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        ""
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "用户Id"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "用户Id"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "foo-BAZ_42"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "foo-BAZ_42"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "Δοκιμή ΣΟΣ"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "Δοκιμή ΣΟΣ"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "XMLHttpRequest2"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "XMLHttpRequest2"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "élan"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "élan"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "İstanbul Straße"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "İstanbul Straße"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        " a\t b\nC "
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        " a\t b\nC "
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "😀𝒜𝟘"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "😀𝒜𝟘"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "A&B <x> \"double\" 'single'"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "A&B <x> \"double\" 'single'"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "&amp; &#65; &copy;"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "&amp; &#65; &copy;"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "A B"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "A B"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "中文ABC123"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "中文ABC123"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "12.3"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "12.3"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "foo.bar/baz"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "foo.bar/baz"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "a--b__c"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "a--b__c"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "coöperate"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "coöperate"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "👩‍💻task"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "👩‍💻task"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "default",
+      "source": "boundary:README:L26",
+      "args": [
+        "0"
+      ]
+    },
+    {
+      "mode": "import",
+      "export": "dedent",
+      "source": "boundary:types:index.d.ts#dedent",
+      "args": [
+        "0"
+      ]
+    }
+  ]
+}

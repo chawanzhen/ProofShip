@@ -1,0 +1,6 @@
+{
+  "inputs": ["site.py", "data.json"],
+  "test": ["python", "-B", "site.py", "test"],
+  "build": ["python", "-B", "site.py", "build", "{out}"],
+  "smoke": ["python", "-B", "site.py", "smoke", "{out}"]
+}

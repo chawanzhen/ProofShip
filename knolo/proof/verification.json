@@ -1,0 +1,71 @@
+{
+  "preview": {
+    "policy": {
+      "profile": "preview",
+      "required": [
+        "source"
+      ],
+      "query": "preview candidate",
+      "receiptId": "qr_8bef378bf61a448d8bd592cf",
+      "sha256": "27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3",
+      "stateRoot": "sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f",
+      "objectId": "sha256-8dfba784925df44da0617b4c52b0a78ea32e8194ca0c5f9a0e12eca2217c9c6b",
+      "ruleText": "Check source tests for this snapshot. A preview permits review only. It does not clear a package for distribution."
+    },
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_8bef378bf61a448d8bd592cf",
+      "byteSha256": "27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3",
+      "stateRoot": "sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-8db97541b062000b65525f2f7721bd9c7da29f6dfdd22cea035f274b31b007ff",
+      "pack": {
+        "byteSha256": "27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3",
+        "stateRoot": "sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f"
+      }
+    }
+  },
+  "release": {
+    "policy": {
+      "profile": "release",
+      "required": [
+        "source",
+        "artifact"
+      ],
+      "query": "release candidate",
+      "receiptId": "qr_812b782e73824d258bb59c59",
+      "sha256": "27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3",
+      "stateRoot": "sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f",
+      "objectId": "sha256-dda23ae9be63878e93b5319e243e626cc89da110fe6b4c6511f5bde3be08b5d0",
+      "ruleText": "Require source tests for this snapshot and an artifact check bound to the package. If either link is missing, hold distribution."
+    },
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_812b782e73824d258bb59c59",
+      "byteSha256": "27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3",
+      "stateRoot": "sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-48b748992fe880a73748b8dce4bd90558c6768fa9f0d2d720b0692429af09e09",
+      "pack": {
+        "byteSha256": "27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3",
+        "stateRoot": "sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f"
+      }
+    }
+  }
+}

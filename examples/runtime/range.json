@@ -1,0 +1,17 @@
+{
+  "package": "semver",
+  "checks": [
+    {
+      "mode": "require",
+      "export": "satisfies",
+      "args": [
+        "1.1.0-a",
+        "~1.1",
+        {
+          "includePrerelease": true
+        }
+      ],
+      "equals": true
+    }
+  ]
+}

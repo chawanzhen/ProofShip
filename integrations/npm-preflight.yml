@@ -1,0 +1,38 @@
+name: ProofShip npm preflight
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - name: Pack once
+        id: pack
+        shell: pwsh
+        run: |
+          $dir = (New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/proofship-$([guid]::NewGuid())").FullName
+          npm pack --ignore-scripts --offline --silent --pack-destination "$dir"
+          if ($LASTEXITCODE) { throw 'npm pack failed' }
+          $files = @(Get-ChildItem -LiteralPath $dir -File -Filter '*.tgz')
+          if ($files.Count -ne 1) { throw 'Expected exactly one tarball' }
+          "archive=$($files[0].FullName)" >> $env:GITHUB_OUTPUT
+      - uses: ./.github/actions/proofship
+        id: review
+        with:
+          archive: ${{ steps.pack.outputs.archive }}
+      - name: Recheck before handoff
+        uses: ./.github/actions/proofship
+        with:
+          archive: ${{ steps.pack.outputs.archive }}
+          expected-sha256: ${{ steps.review.outputs.sha256 }}
+      - name: Handoff checkpoint
+        shell: pwsh
+        run: Write-Host 'HANDOFF_REACHED'

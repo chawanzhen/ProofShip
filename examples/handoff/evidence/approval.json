@@ -1,0 +1,37 @@
+{
+  "nodeSha256": "d1de76d8edf2fededf6f8b30d244e2c0529ac607923a018283b77e9c74bd932c",
+  "toolSha256": "2a607aab87cd7a07dcdff640be2ea7338a1238d151e7fe53fd93efeb36fb52ec",
+  "cases": {
+    "cedar": {
+      "name": "strip-indent",
+      "expected": "d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026",
+      "suiteSha256": "613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6"
+    },
+    "maple": {
+      "name": "strip-comments",
+      "expected": "5dec6e32a336a9be05423d1f5a1aa5b8f1257472bbfe15b3360e353a9d994835",
+      "suiteSha256": "73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9"
+    },
+    "olive": {
+      "name": "strip-comments",
+      "expected": "829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17",
+      "suiteSha256": "73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9"
+    },
+    "spruce": {
+      "name": "strip-indent",
+      "expected": "b9cfc3151bcfca55a7404ae3eaf3e3665c1d91a1107157f5d623d9e9c23960ea",
+      "suiteSha256": "613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6"
+    }
+  },
+  "proof": {
+    "pin.json": "1c12efadb9a77c4a3554a01ed60e570538b9ae3cf03e1dbd1064f82ad421dcb0",
+    "publish.json": "8650ef72fbc231ac78914b91d5db0e80db6d696cde39527b9c52fe025a31d85b",
+    "rules.v5": "3dd216c939132bdeee4878874ab6a6e2c0bd3d44e0a2c6d2b8117658d41a18fc",
+    "smoke.json": "d04abc7f6254e728e2f5107a063f375e78330ec03e01a51e852c73817daa1e57",
+    "verification.json": "13b357002c244da75c7475bd566674e28c02823c8cdf2f63180d42207bfc1c99"
+  },
+  "direct": {
+    "strip-comments": "6c34a2d6c137b0520c3fa833391d96c8622fa8cd0fc32fed92b689fc83c4160b",
+    "strip-indent": "1d2c80f798abf61a0fe04b02ac514b1b71fc4de8201ad50c49014a8d1f02cf66"
+  }
+}

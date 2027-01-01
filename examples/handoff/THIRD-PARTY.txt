@@ -1,0 +1,66 @@
+Third-party notices for the ProofShip handoff example
+=====================================================
+
+The suites and saved evidence use examples from the baseline packages.
+The patches and repair.py refer to the candidate releases. ProofShip's
+local repairs are not upstream releases. The notices below apply to the
+upstream material. The package versions and archive digests are also in
+pins.json.
+
+strip-comments 2.0.0 and 2.0.1 (MIT)
+------------------------------------
+
+Baseline  strip-comments@2.0.0
+https://registry.npmjs.org/strip-comments/-/strip-comments-2.0.0.tgz
+SHA-256  38e804e35c49de493182a2f9679a6ef137e3d3ff05bb109bf6abbd0a581870fa
+
+Candidate  strip-comments@2.0.1
+https://registry.npmjs.org/strip-comments/-/strip-comments-2.0.1.tgz
+SHA-256  829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17
+
+Both releases contain the same package/LICENSE file.
+
+The MIT License (MIT)
+
+Copyright (c) 2014-present, Jon Schlinkert.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+strip-indent 4.1.0 and 4.1.1 (MIT)
+----------------------------------
+
+Baseline  strip-indent@4.1.0
+https://registry.npmjs.org/strip-indent/-/strip-indent-4.1.0.tgz
+SHA-256  4d5e21cd9bb79c88fb7bf3afe9fbd17a345f15b7fc134247682a6e369d1644e7
+
+Candidate  strip-indent@4.1.1
+https://registry.npmjs.org/strip-indent/-/strip-indent-4.1.1.tgz
+SHA-256  d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026
+
+Both releases contain the same package/license file.
+
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

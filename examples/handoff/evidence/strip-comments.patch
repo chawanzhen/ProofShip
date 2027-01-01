@@ -1,0 +1,13 @@
+--- a/package/index.js
++++ b/package/index.js
+@@ -31,7 +31,9 @@
+  */
+ 
+ const strip = module.exports = (input, options) => {
+-  const opts = { ...options, block: true, line: true };
++  const opts = { ...options };
++  opts.block = opts.block !== false;
++  opts.line = opts.line !== false;
+   return compile(parse(input, opts), opts);
+ };
+ 

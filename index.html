@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ProofShip · Review a release with Knolo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e31;--green:#006c58;--line:#cbd7d2;--paper:#f7f8f3;--muted:#47615f;--mono:Consolas,"Liberation Mono",monospace}
+html{scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ee7045;outline-offset:4px}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+.wrap{width:min(1136px,92%);margin:auto}
+.row,nav,.brand,.tag,.jump,.result-head,.facts div,.heading,.cases,.next,.toggle,.legend,footer{display:flex;align-items:center}
+.row,nav,.result-head,.facts div,.heading,.cases,.legend,footer{justify-content:space-between;gap:15px}
+nav{height:78px;border-bottom:1px solid var(--line)}
+nav a,.jump{text-decoration:none;font-weight:600}
+nav a:hover,.jump:hover{color:#007c64}
+.brand{gap:10px;font-size:25px;letter-spacing:-1.1px;color:var(--ink);font-weight:750}
+.brand svg{width:39px;height:39px}
+nav .row{gap:30px;font-size:14px}
+.jump{border:1px solid #8da7a0;border-radius:7px;padding:9px 15px;gap:15px;color:var(--ink)}
+.jump:hover{background:#e5f4eb}
+.hero{display:grid;grid-template-columns:1fr 35%;gap:18px;align-items:center;padding:29px 0 30px}
+.label,.meta,.num,.stamp,.tag,.pill{font:600 12px/1.4 var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.label,.meta,.tag{color:var(--green)}
+.tag{gap:9px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(46px,5vw,68px);letter-spacing:-.06em;line-height:1.03;margin:12px 0 15px;font-weight:680}
+em{font:italic 1.06em/1 Georgia,"Times New Roman",serif;color:var(--green);letter-spacing:-.06em}
+.hero p{max-width:620px;font-size:18px;line-height:1.45;color:#345652}
+.illustration{width:100%;max-height:180px}
+.lab{border:1px solid #bfcfc8;background:#fff;border-radius:16px;box-shadow:0 6px 0 #e3eae2;overflow:hidden}
+.cases{padding:15px 25px;background:#fff}
+.cases .row{justify-content:flex-start}
+.playback{display:flex;align-items:center;gap:14px}
+select{font:600 15px/1.25 var(--mono);border-radius:6px;border:1px solid var(--line);background:white;padding:8px 12px;min-height:40px}
+.meta{font-size:11px;color:#50716a}
+.toggle{gap:8px;font-size:14px;font-weight:600;color:var(--green);min-height:36px}
+.toggle:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);background:#f5f7f6;border-block:1px solid var(--line)}
+.steps button{padding:16px 5px;font-size:16px;font-weight:600;color:#526967;position:relative}
+.steps button+button{border-left:1px solid var(--line)}
+.steps button[aria-pressed=true]{background:#def4ea;color:#005c4b;box-shadow:inset 0 -3px 0 var(--green)}
+.steps button:hover{background:#e7f1ec}
+.num{font-size:12px;letter-spacing:0;margin-right:10px;color:inherit}
+.body{display:grid;grid-template-columns:1.22fr 1fr}
+.input,.result{padding:27px 32px 29px}
+h2{font-size:clamp(26px,2.65vw,36px);font-weight:670;letter-spacing:-.045em;line-height:1.15}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin:9px 0 16px}
+.input pre{color:#123d39;background:#f2f5f3;border:1px solid #d8e3de;border-radius:7px;padding:14px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 16px/1.5 var(--mono)}
+.facts div{padding:11px 0;font-size:15px;border-bottom:1px solid #e1e9e5;color:#48605e}
+.facts code{font:600 15px/1.35 var(--mono);color:var(--ink)}
+.facts div:last-child{border:0}
+.result{background:#102f33;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:12px;--accent:#ffcc78;position:relative;isolation:isolate}
+.result[data-mode=FAILED]{--accent:#ff9e82}
+.result[data-mode=PASSED]{--accent:#85ebbd}
+.result-head{width:100%;color:#bad5ce}
+.stamp{color:var(--accent);border:1px solid currentColor;border-radius:5px;padding:4px 8px}
+.result p{color:#d7e8e3;max-width:45ch;font-size:16px;line-height:1.5;margin-bottom:8px}
+.next{margin-top:auto;gap:26px;font-size:15px;font-weight:650;background:var(--accent);color:#102f33;border-radius:7px;min-height:45px;padding:11px 19px}
+.next:hover{filter:brightness(1.07)}
+.next b{font-size:20px;line-height:1}
+.legend{flex-wrap:wrap;padding:14px 24px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.legend a{font-weight:600}
+.details{margin-top:40px}
+details{border-block:1px solid var(--line)}
+summary{padding:19px 0;font-weight:600;cursor:pointer}
+summary span{margin-left:10px}
+.pins{display:grid;grid-template-columns:130px 1fr;gap:12px;font-size:14px;margin:6px 0 18px}
+.pins code{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:26px 0 32px}
+.proof p,.instructions p,.note{font-size:16px;color:var(--muted);margin:12px 0}
+.proof h3{margin-bottom:8px}
+.proof article+article{border-left:1px solid var(--line);padding-left:29px}
+.alert{background:#e4eee9;border-radius:9px;padding:12px 16px}
+.proof .alert p{margin:4px 0;font-size:15px}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.switch button{border:1px solid #a7bdb5;font-weight:600;font-size:14px;padding:8px 13px;border-radius:6px}
+.switch [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.instructions{padding:30px 0;border-top:1px solid var(--line)}
+.terminal{background:#102f33;color:#ddfae9;font:15px/1.7 var(--mono);padding:20px 23px;border-radius:10px}
+.terminal pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}
+.terminal button{border:1px solid #92b3ac;border-radius:5px;padding:5px 12px;font:600 14px "Segoe UI",sans-serif;white-space:nowrap}
+.note{font-size:14px}
+footer{padding:28px 0 36px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+footer .row{flex-wrap:wrap}
+@media(max-width:840px){
+.hero{grid-template-columns:1fr 29%}.input,.result{padding:23px}.row{gap:8px}
+nav .row{gap:16px}.result-head{gap:6px}.stamp,.label,.meta{font-size:11px}
+.steps button{font-size:14px}.input pre{font-size:14px}.input h3{font-size:20px}
+}
+@media(max-width:700px){
+.wrap{width:91%}nav{height:65px}.brand{font-size:22px;gap:7px}.brand svg{width:34px;height:34px}
+nav .row>a:not(.jump),.illustration,.case-label{display:none}.jump{gap:7px;font-size:13px;padding:7px 10px}
+.hero{grid-template-columns:1fr;padding:22px 0}.hero p{font-size:16px}.tag{font-size:10px}
+h1{font-size:clamp(40px,9vw,56px);margin:10px 0}
+.cases{padding:10px 14px;gap:4px;flex-wrap:wrap}select{font-size:13px;min-height:36px;padding:6px 4px}.toggle{font-size:13px}
+.playback{gap:10px;justify-content:space-between;width:100%}.playback .meta{font-size:10px;letter-spacing:.4px}.cases .row,select{width:100%}
+.steps button{font-size:13px;line-height:1.2;padding:11px 4px}.num{display:block;margin:0 0 4px}
+.body,.proof{grid-template-columns:1fr}.proof article+article{border:0;padding:0}
+.input,.result{padding:18px}.input h3{font-size:18px;margin:6px 0 12px}.input pre{font-size:14px;padding:11px;margin-bottom:6px}
+.facts div{padding:7px 0;font-size:14px}.facts code{font-size:13px}
+.result{gap:8px}.result p{font-size:15px}.next{width:100%;justify-content:space-between}
+.legend{padding:12px 16px;gap:8px;font-size:13px}.details{margin-top:25px}
+.pins{grid-template-columns:1fr;gap:4px}.pins code{font-size:12px;margin-bottom:10px}
+.terminal{align-items:flex-start;flex-direction:column;gap:15px;font-size:13px;padding:16px}
+.result-head{flex-wrap:wrap}.proof{gap:18px}
+}
+@media(prefers-reduced-motion:no-preference){.next,.steps button,.result{transition:background-color .18s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+<a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#006855"/><path fill="#fcfff7" d="M6 22h28l-6 9H13zM9 20l10-12v12z"/><path fill="#8aebbc" d="M21 7l11 13H21z"/><path fill="none" stroke="#006855" stroke-width="2.2" d="m16 25 3 3 6-6"/></svg>ProofShip</a>
+<div class="row"><a href="#proof">Knolo policy</a><a href="examples/handoff/index.html">Evidence explorer</a><a class="jump" href="#verify">Verify locally <span aria-hidden="true">↘</span></a></div>
+</nav>
+<main id="top">
+<section class="hero">
+<div><span class="tag">Knolo Open-Source Challenge &nbsp;·&nbsp; Lane 3</span>
+<h1>Should this release <em>ship?</em></h1>
+<p>One agent hands over a tested npm package. A second agent checks what the first one missed using a verified Knolo rule.</p></div>
+<svg class="illustration" viewBox="0 0 390 188" aria-hidden="true" fill="none" stroke="#12383a" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" stroke="none" fill="#abc6b9"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke-width="1.4" stroke="#196a5c"/></pattern>
+</defs>
+<path fill="url(#dots)" stroke="none" d="M18 17h354v154H18z"/>
+<path d="M34 136h72M12 145h60M48 154h35m200 1h78m-55 9h32" stroke-width="1.6"/>
+<path d="M75 131l97 42 108-46-103-38Z" fill="url(#hatch)" stroke="none"/>
+<g stroke-width="2.5">
+<path d="M93 52l82-36 81 35-82 37Z" fill="#e8fbcc"/>
+<path d="M93 52v78l81 36V88Z" fill="#98ddaf"/>
+<path d="M174 166l82-37V51l-82 37Z" fill="#08735d"/>
+<path d="M122 39l81 36 23-10-81-36Z" fill="#f8c470"/>
+<path d="M203 75v26l6-5 5 1 6-6 6 1V65Z" fill="#f7ac59"/>
+<path d="M105 74v34l43 19V93Z" fill="#fffef5" stroke-width="1.9"/>
+<path d="M112 85l28 12m-28-4 21 9m-21-1 17 7" stroke-width="2.4"/>
+<path d="M183 138l15-7m-15 14 31-14" stroke="#b4edc2" stroke-width="2"/>
+<path d="M300 106l40 39q4 6-4 12t-11 2l-38-41" fill="#113c3b"/>
+<path d="M314 121l-14 14m19-9-14 14" stroke="#77d099"/>
+<circle cx="268" cy="78" r="51" fill="#fffef5"/>
+<circle cx="268" cy="78" r="42" fill="#c8efdd"/>
+<path d="M246 79l15 15 30-33" stroke="#006652" stroke-width="9"/>
+<path d="M302 20l8-13m6 22 13-10m-5 23 16-3M71 73H36m35 13H22m54 13H53"/>
+</g>
+</svg>
+</section>
+
+<section class="lab" id="case" aria-label="Recorded package review">
+<div class="cases"><div class="row"><label class="meta case-label" for="pkg">Case file</label><select id="pkg" aria-label="Select npm package"></select></div>
+<div class="playback"><span class="meta">Recorded replay · 0.9.0</span><button class="toggle" id="play" aria-pressed="false">▷ &nbsp;Play 24s tour</button></div></div>
+<div class="steps" role="group" aria-label="Review stages">
+<button aria-pressed="true"><span class="num">01</span>Missing test</button>
+<button aria-pressed="false"><span class="num">02</span>Original release</button>
+<button aria-pressed="false"><span class="num">03</span>Local repair</button>
+</div>
+<div class="body">
+<div class="input">
+<span class="label" id="rule-label"></span>
+<h3 id="rule-title"></h3>
+<pre id="call"></pre>
+<div class="facts"><div>Expected<code id="expected"></code></div>
+<div>Observed<code id="actual"></code></div>
+<div>Test evidence<code id="coverage"></code></div></div>
+</div>
+<div id="result" class="result">
+<div class="result-head"><span class="label" style="color:inherit">Reviewer decision</span><span class="stamp" id="verdict"></span></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="reason" style="margin-top:12px"></p></div>
+<button class="next" id="next"><span id="next-text"></span><b aria-hidden="true">→</b></button>
+</div>
+</div>
+<div class="legend"><span>Recorded decisions · ProofShip 0.9.0 · Local repairs only</span><div class="row"><a id="packet" target="_blank" rel="noopener">Test packet ↗</a><a id="review" target="_blank" rel="noopener">Review JSON ↗</a></div></div>
+</section>
+
+<section class="details" id="proof">
+<details><summary>Inspect the pins and receipt <span class="meta">SHA-256</span></summary>
+<div class="pins" id="pins"></div>
+<p class="note">The first two steps share the same package digest. The last two share the same test suite digest.</p></details>
+<div class="proof">
+<article>
+<div class="label">01 &nbsp; Policy</div><h3>What did the agent ask Knolo?</h3>
+<p>It asked for <code>publish candidate</code>. The reviewer retrieves a complete rule from a pinned knowledge image and checks the receipt against it.</p>
+<blockquote id="policy" class="alert" style="margin:14px 0"></blockquote>
+<a href="knolo/runtime-rules/publish/SKILL.md">Read the rule</a> &nbsp;·&nbsp; <a href="knolo/runtime-proof/verification.json">Verify and cite output</a>
+</article>
+<article><div class="label">02 &nbsp; Negative controls</div><h3>Can a valid smoke receipt authorize release?</h3>
+<p>Compare three recorded publish reviews for the repaired strip-comments package. A smoke check allows fewer tests.</p>
+<div class="switch" role="group" aria-label="Evidence for publish review"><button aria-pressed="true">Publish packet</button><button aria-pressed="false">Smoke packet</button><button aria-pressed="false">Swapped file</button></div>
+<div class="alert" aria-live="polite"><strong id="control"></strong><p id="control-why"></p><a href="examples/handoff/evidence/control/negative.json">See the control record</a></div>
+</article>
+</div>
+</section>
+
+<section class="instructions" id="verify">
+<div class="label">03 &nbsp; Reproduce</div><h2 style="margin-top:10px">Verify the evidence locally.</h2>
+<p>Use Node.js 24.15.0 and npm from the project root. The first command downloads locked dependencies. The second runs locally.</p>
+<div class="terminal row"><pre id="commands">npm --prefix knolo ci --ignore-scripts --no-audit --no-fund
+node scripts/judge.mjs</pre><button id="copy" aria-live="polite">Copy commands</button></div>
+<p><b>Look for PASS.</b> ProofShip 0.15.1 verifies four receipts, audits seven saved scenarios and runs two fresh MCP queries. It checks the recorded outcomes without executing either npm example.</p>
+<p class="note">A receipt establishes which rule was retrieved. A packet can record a failed test, a missing check or a successful comparison. An offline audit grants no release permission. See the <a href="examples/handoff/README.md">separate execution guide</a> to run the example packages in isolation.</p>
+</section>
+</main>
+<footer><span>ProofShip &nbsp;·&nbsp; Apache-2.0 &nbsp;·&nbsp; AI-assisted</span><div class="row"><a href="README.md">Project guide</a><a href="knolo/README.md">Knolo packs</a><a href="showcase/index.html">ZIP example</a></div></footer>
+</div>
+<script type="application/json" id="records">{"demos":[{"name":"strip-comments","version":"2.0.1","rule":"keep-line","check":{"mode":"require","args":["//update",{"line":false}],"equals":"//update"},"stages":[{"id":"olive-gap","expected":1,"errors":0,"verdict":"UNVERIFIED","candidate":"829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17","suite":"e6f6ce55c1dc34d0683aedb0024db3f1b7899d7d4257547f8308972e940e6c6e","packet":"bd73c33722732c3393a1626d8e137c046afd9f32999ee17a8eef7e9c7f1bce3f"},{"id":"olive","expected":16,"actual":"","errors":12,"verdict":"FAILED","candidate":"829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","packet":"759bbb294b78a8ad53f131007ea465cd4096d25d9e19450a3538a14544725ee3"},{"id":"maple","expected":16,"actual":"//update","errors":0,"verdict":"PASSED","candidate":"5dec6e32a336a9be05423d1f5a1aa5b8f1257472bbfe15b3360e353a9d994835","suite":"73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9","packet":"d5d9cf52cf3e8ac27df3f0010b5095de9d7f0306b38fddca7c364ecc1911eea9"}]},{"name":"strip-indent","version":"4.1.1","rule":"blank-line","check":{"mode":"import","export":"dedent","args":[" "],"equals":""},"stages":[{"id":"cedar-gap","expected":2,"errors":0,"verdict":"UNVERIFIED","candidate":"d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026","suite":"7ce28216d9d9adc303b837eada3cf2f403fbed30f0ead73be273bf08a933737a","packet":"0f27be6b7b8ad78e37c37062ad70da02cb2295c3a406fb8be57ffa1db30d2c2f"},{"id":"cedar","expected":19,"actual":" ","errors":6,"verdict":"FAILED","candidate":"d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026","suite":"613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6","packet":"ec4407a74c27b4e429970eaa8f5e91eacc62553056fe869098549912860d2eec"},{"id":"spruce","expected":19,"actual":"","errors":0,"verdict":"PASSED","candidate":"b9cfc3151bcfca55a7404ae3eaf3e3665c1d91a1107157f5d623d9e9c23960ea","suite":"613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6","packet":"26a331cebbe59569a3d4a1a3c03082a23a8027796580a47adb68324d423f5483"}]}],"publish":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_4e76a13ef97647f2b9a82fb1","byteSha256":"3dd216c939132bdeee4878874ab6a6e2c0bd3d44e0a2c6d2b8117658d41a18fc","stateRoot":"sha256-94fc008e399ce325ce68777acb99442da15b675002ca22560ce04c0a75759c01","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"controls":["PASSED","MISMATCH","ERROR"],"rule":"Run twice. Check an exact value for each called entry and every listed behavior. Block wrong or missing evidence."}</script>
+<script>
+const el = id => document.getElementById(id);
+const set = (id, value) => { el(id).textContent = value; };
+const data = JSON.parse(el('records').textContent);
+const steps = [...document.querySelectorAll('.steps button')];
+const receipts = [...document.querySelectorAll('.switch button')];
+let stage = 0;
+let timer;
+data.demos.forEach(({name, version}, i) => el('pkg').add(new Option(name + '@' + version, i)));
+set('policy', data.rule);
+function show(i) {
+  stage = i;
+  const comments = el('pkg').value === '0';
+  const {rule, check, stages} = data.demos[Number(el('pkg').value)];
+  const s = stages[stage];
+  steps.forEach((button, j) => button.setAttribute('aria-pressed', i === j));
+  set('rule-label', 'Knolo rule  /  ' + rule);
+  set('rule-title', comments ? 'Keep line comments when removal is off.' : 'Remove spaces on a blank line.');
+  set('call', (comments ? 'strip' : check.export) + '(' + check.args.map(v => JSON.stringify(v)).join(', ') + ')');
+  set('expected', JSON.stringify(check.equals));
+  set('actual', s.actual === undefined ? 'Check omitted' : JSON.stringify(s.actual));
+  set('coverage', i === 0 ? s.expected + ' passed, 1 missing' : s.errors + ' wrong of ' + s.expected);
+  el('result').dataset.mode = s.verdict;
+  set('verdict', s.verdict);
+  set('title', ['Hold the release.', 'Block the release.', 'Pass the review.'][i]);
+  const issues = comments ? 'The package erased the comment in both runs.' : 'Both runs left one space instead of an empty string.';
+  set('reason', [
+    comments ? 'The only test passed. It checked that a block comment disappears. Knolo also requires proof that a line comment survives.' :
+      'Both checks passed for lines with text. The suite missed the case where the entire input is one space.',
+    issues + ' The reviewer rejected the original package.',
+    'The reviewer reran the same suite against the local patch. All ' + s.expected + ' expectations passed. The sender alone could not grant approval.'
+  ][i]);
+  set('next-text', ['Reveal the missing test','Try the local repair','Restart this case'][i]);
+  el('packet').href = 'examples/handoff/evidence/send/' + s.id + '.packet.json';
+  el('review').href = 'examples/handoff/evidence/review/' + s.id + '.json';
+  el('pins').replaceChildren();
+  for (const [key,value] of Object.entries({Candidate:s.candidate, Suite:s.suite, Packet:s.packet, 'Knolo image':data.publish.byteSha256, stateRoot:data.publish.stateRoot, 'Receipt ID':data.publish.receiptId})) {
+    const name = document.createElement('b'), code = document.createElement('code');
+    name.textContent = key;
+    code.textContent = value;
+    el('pins').append(name, code);
+  }
+}
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  el('play').setAttribute('aria-pressed', 'false');
+  set('play', '▷  Play 24s tour');
+}
+steps.forEach((button, i) => button.onclick = () => { stop(); show(i); });
+el('next').onclick = () => { stop(); show((stage+1)%3); };
+el('pkg').onchange = () => { stop(); show(0); };
+el('play').onclick = () => {
+  if (timer) return stop();
+  show(0);
+  el('play').setAttribute('aria-pressed', 'true');
+  set('play', 'Ⅱ  Stop tour');
+  timer = setInterval(() => stage < 2 ? show(stage+1) : stop(), 8000);
+};
+function control(i) {
+  receipts.forEach((button, j) => button.setAttribute('aria-pressed', i === j));
+  set('control', data.controls[i]);
+  set('control-why', [
+    'The packet names the publish rule. The local repair passes the review.',
+    'The packet names the smoke policy. It does not match the requested publish policy.',
+    'A smoke receipt replaced the publish receipt file. The query check failed before packet review.'
+  ][i]);
+}
+receipts.forEach((button, i) => button.onclick = () => control(i));
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('commands').textContent);
+    set('copy','Copied');
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(el('commands'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    set('copy', 'Selected · press Ctrl+C');
+  }
+  setTimeout(() => set('copy','Copy commands'), 3500);
+};
+show(0);
+control(0);
+</script>
+</body>
+</html>

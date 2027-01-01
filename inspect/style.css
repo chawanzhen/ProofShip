@@ -1,0 +1,78 @@
+:root {
+  --ink:#172328; --muted:#535f65; --line:#d6dcd9; --teal:#096957;
+  --mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font:16px/1.55 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f5f6f2;
+}
+* {box-sizing:border-box}
+.sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+body {margin:0 auto; width:min(1060px,92%); overflow-wrap:anywhere}
+h1,h2,p,ul {margin:0}
+button {font:inherit; font-size:14px; font-weight:600; color:inherit; cursor:pointer; border:1px solid #b9c5bf; border-radius:6px; padding:8px 14px; background:none}
+button:hover {background:white}
+button:disabled {cursor:default}
+:focus-visible {outline:3px solid #1a8eeb; outline-offset:3px}
+code {font:14px/1.5 var(--mono)}
+header,.brand,.row,h2 {display:flex; align-items:center; gap:10px}
+.row,h2 {flex-wrap:wrap}
+.row {justify-content:space-between}
+header {height:76px; border-bottom:1px solid #c9d1cd; gap:18px}
+.brand {font-size:23px; font-weight:750; letter-spacing:-1px}
+.mark {position:relative; width:29px; height:29px; background:var(--ink); border-radius:6px}
+.mark:before,.mark:after {content:""; position:absolute; bottom:7px; height:7px; width:15px; transform:skew(-23deg); background:#93efc1; left:6px}
+.mark:after {width:10px; bottom:16px; left:10px; background:white}
+#edition {color:var(--muted); font-size:14px; border-left:1px solid #bcc6c1; padding-left:18px}
+#language {margin-left:auto}
+h1 {font-size:clamp(30px,4vw,48px); line-height:1.25; letter-spacing:-.044em; margin:34px 0 10px; text-wrap:balance}
+#intro {color:var(--muted); font-size:17px; text-wrap:pretty}
+form {display:grid; grid-template-columns:1fr 1fr; margin:26px 0; border-radius:12px; background:white; box-shadow:0 0 0 1px var(--line)}
+#drop {border:0; min-width:0; border-radius:12px 0 0 12px; padding:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; color:white; background:radial-gradient(#ffffff15 1px,transparent 1px) center/17px 17px,#142329}
+#drop>* {pointer-events:none; max-width:100%}
+#drop:hover,#drop.drag {background-color:#1a363b}
+#drop.drag {outline:3px dashed #90edbd; outline-offset:-10px}
+#drop svg {width:86px; color:#93efc1}
+#filename {font-size:21px}
+#drop code {color:#c0d2d5}
+#pick {margin-top:8px; border-radius:6px; padding:10px 24px; background:#93efc1; color:var(--ink)}
+.settings {padding:28px 32px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.settings code,#hint,#meta,.digest,footer {font-size:14px; color:var(--muted)}
+label {font-weight:650; font-size:19px}
+textarea {padding:10px 13px; resize:vertical; width:100%; font:15px/1.6 var(--mono); border:1px solid #adbbb5; border-radius:6px}
+#check {padding:12px; color:white; background:var(--teal); border:0; margin-top:auto}
+#check:hover {background:#075343}
+#check:disabled {background:#e5eae7; color:#566660}
+footer {border-top:1px solid #c9d1cd; font-size:13px; margin-top:26px; padding:18px 0 32px}
+@media(max-width:760px){
+  body {width:calc(100% - 32px)}
+  header {height:60px}
+  #edition {display:none}
+  h1 {margin-top:23px; font-size:clamp(24px,7vw,30px)}
+  #intro {font-size:15px}
+  form {grid-template-columns:100%; margin:18px 0}
+  #drop {border-radius:12px 12px 0 0; padding:20px; gap:6px}
+  #drop svg {width:60px}
+  .settings {padding:18px}
+}
+#report {--tone:var(--teal); scroll-margin-top:20px}
+#report[data-result=MISSING] {--tone:#b43613}
+#report[data-result=UNVERIFIED] {--tone:#8d5500}
+h2 {color:var(--tone); font-size:clamp(22px,2.5vw,30px); letter-spacing:-.025em; gap:16px}
+#verdict {font-weight:700; letter-spacing:0}
+#meta {margin:4px 0 14px}
+ul {list-style:none; padding:0}
+#targets {max-height:55vh; overflow:auto; border-radius:8px; background:white}
+#targets li {display:grid; grid-template-columns:1fr auto; gap:3px 16px; padding:12px 18px; align-items:center}
+#targets li+li {border-top:1px solid #e5eae7}
+#targets code {white-space:pre-wrap}
+#targets small {grid-column:1; color:var(--muted)}
+#targets strong {font-size:14px; color:var(--teal)}
+#error,#targets .missing {color:#b43613}
+#skipped:not(:empty) {background:#fff2dc; padding:12px 18px; color:#804903; font-size:14px; margin-bottom:12px; border-radius:8px}
+.digest {margin-top:15px}
+.digest code {margin-left:12px; font-size:13px}
+@media(max-width:760px){
+  .digest code {display:block; margin:4px 0 0}
+  #meta {margin-top:12px}
+  #check, #language, #save, #copy {min-height:40px}
+  textarea {font-size:16px}
+}

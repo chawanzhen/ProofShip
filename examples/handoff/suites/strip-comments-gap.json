@@ -1,0 +1,18 @@
+{
+  "schema": "proofship.suite.v1",
+  "package": "strip-comments",
+  "baselineSha256": "38e804e35c49de493182a2f9679a6ef137e3d3ff05bb109bf6abbd0a581870fa",
+  "checks": [
+    {
+      "mode": "require",
+      "args": [
+        "/*count*/",
+        {
+          "line": false
+        }
+      ],
+      "equals": "",
+      "source": "rule:comment-strip:README:L80"
+    }
+  ]
+}

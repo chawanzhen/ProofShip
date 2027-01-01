@@ -1,0 +1,29 @@
+{
+  "protocol": "proofship.blind.v1",
+  "packages": [
+    "pretty-bytes",
+    "filesize",
+    "parse-ms",
+    "ms",
+    "bytes",
+    "humanize-duration",
+    "change-case",
+    "scule",
+    "case-anything",
+    "title-case",
+    "slugify",
+    "speakingurl",
+    "html-escaper",
+    "he",
+    "html-entities",
+    "entities",
+    "number-precision",
+    "round-to",
+    "d3-format",
+    "pluralize"
+  ],
+  "versions": "npm latest stable tag and highest lower stable version in same major, otherwise highest lower stable. No replacement of skipped projects.",
+  "inputs": "Only release metadata for selection, package manifest, README usage, declaration files and API names. Source for execution review only. No issue/release/changelog/test searches until observations are sealed.",
+  "checks": "Generate literal README examples with documented expectations when available. Exercise declared/public API examples and string/number boundaries, representative letters, punctuation, mixed scripts, whitespace and Unicode. Include round trips where encode/decode pairs are explicit. Compare same inputs on both pins. No expectation inferred from a new version.",
+  "scoring": "A changed output alone calls for review. Hold documented contradictions, load failures and lost callable behavior. Mark shared exceptions, missing coverage, unsupported results or timeouts inconclusive. Confirm potential defects independently in fresh processes before classifying. Report denominator including skips. Do not infer maintainer knowledge from public searches."
+}

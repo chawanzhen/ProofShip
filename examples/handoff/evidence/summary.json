@@ -1,0 +1,90 @@
+{
+  "olive": {
+    "name": "strip-comments",
+    "version": "2.0.1",
+    "repaired": false,
+    "checks": 38,
+    "expected": 16,
+    "violations": 12,
+    "candidate": "829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17",
+    "suite": "73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9",
+    "packet": "759bbb294b78a8ad53f131007ea465cd4096d25d9e19450a3538a14544725ee3",
+    "producer": "FAILED",
+    "review": "FAILED",
+    "action": "FAILED",
+    "direct": {
+      "expected": "/*c*/",
+      "actual": "",
+      "exit": 1
+    },
+    "issue": {
+      "caseIndex": 3,
+      "source": "rule:comment-preserve:README:L80",
+      "outcome": "WRONG_RESULT"
+    }
+  },
+  "maple": {
+    "name": "strip-comments",
+    "version": "2.0.1",
+    "repaired": true,
+    "checks": 38,
+    "expected": 16,
+    "violations": 0,
+    "candidate": "5dec6e32a336a9be05423d1f5a1aa5b8f1257472bbfe15b3360e353a9d994835",
+    "suite": "73f14f1bd83b59fa2dac7cf3845579c921cb2648b8fa6bc510fa1e37d45d76c9",
+    "packet": "d5d9cf52cf3e8ac27df3f0010b5095de9d7f0306b38fddca7c364ecc1911eea9",
+    "producer": "HANDOFF",
+    "review": "PASSED",
+    "action": "PASSED",
+    "direct": {
+      "expected": "/*c*/",
+      "actual": "/*c*/",
+      "exit": 0
+    },
+    "issue": null
+  },
+  "cedar": {
+    "name": "strip-indent",
+    "version": "4.1.1",
+    "repaired": false,
+    "checks": 59,
+    "expected": 19,
+    "violations": 6,
+    "candidate": "d497fcbb11bb4a3f07b4e74d5de4ef2ed7deef7402e6fd740ed9895536d1a026",
+    "suite": "613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6",
+    "packet": "ec4407a74c27b4e429970eaa8f5e91eacc62553056fe869098549912860d2eec",
+    "producer": "FAILED",
+    "review": "FAILED",
+    "action": "FAILED",
+    "direct": {
+      "expected": "",
+      "actual": " ",
+      "exit": 1
+    },
+    "issue": {
+      "caseIndex": 4,
+      "source": "rule:blank-lines:README:L43",
+      "outcome": "WRONG_RESULT"
+    }
+  },
+  "spruce": {
+    "name": "strip-indent",
+    "version": "4.1.1",
+    "repaired": true,
+    "checks": 59,
+    "expected": 19,
+    "violations": 0,
+    "candidate": "b9cfc3151bcfca55a7404ae3eaf3e3665c1d91a1107157f5d623d9e9c23960ea",
+    "suite": "613ad87480d1de638b5e27592521aa6622a2bc9e883c221205b402144f9185f6",
+    "packet": "26a331cebbe59569a3d4a1a3c03082a23a8027796580a47adb68324d423f5483",
+    "producer": "HANDOFF",
+    "review": "PASSED",
+    "action": "PASSED",
+    "direct": {
+      "expected": "",
+      "actual": "",
+      "exit": 0
+    },
+    "issue": null
+  }
+}

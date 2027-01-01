@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://registry.npmjs.org/camelcase/-/camelcase-10.0.0.tgz",
+    "sha256": "383c6d036296e7aa682fd29d5c6b0bc5a6396eab2c27e09c5767165bc2754ce6",
+    "contract": "zh.json",
+    "fix": "https://github.com/sindresorhus/camelcase/commit/c02f56b1557506103280d96496b1ff8f96803f8c",
+    "verdict": "FAILED",
+    "code": "WRONG_RESULT",
+    "actual": "用户id"
+  },
+  {
+    "url": "https://registry.npmjs.org/camelcase/-/camelcase-10.0.1.tgz",
+    "sha256": "fbf27557c4669fec5853c4555ee08e553025e983ce00d3b4bc86744718d62920",
+    "contract": "zh.json",
+    "fix": "https://github.com/sindresorhus/camelcase/commit/c02f56b1557506103280d96496b1ff8f96803f8c",
+    "verdict": "PASSED"
+  },
+  {
+    "url": "https://registry.npmjs.org/sip.js/-/sip.js-0.20.1.tgz",
+    "sha256": "55ed0c1c91a0793b3be16f58c386d07c84bf224d63135ae4f0fde90afa895424",
+    "contract": "sip.json",
+    "fix": "https://github.com/onsip/SIP.js/commit/930462fbf3bbbc7f04202ff00645672dfdbb912f",
+    "verdict": "FAILED",
+    "code": "LOAD_ERROR"
+  },
+  {
+    "url": "https://registry.npmjs.org/sip.js/-/sip.js-0.21.0.tgz",
+    "sha256": "72b7c8d9b3099220f589fd1d4db5106ffcfcf7ed8bf552aaf6553cf7134a5bf5",
+    "contract": "sip.json",
+    "fix": "https://github.com/onsip/SIP.js/commit/930462fbf3bbbc7f04202ff00645672dfdbb912f",
+    "verdict": "PASSED"
+  },
+  {
+    "url": "https://registry.npmjs.org/semver/-/semver-7.8.4.tgz",
+    "sha256": "700e9afebc59f214dc2d833d159acd050712800e7868ad50b5412994b7731c12",
+    "contract": "range.json",
+    "fix": "https://github.com/npm/node-semver/commit/9c8692ae05416e9dbe88d95ffe2b80e6964550fe",
+    "verdict": "FAILED",
+    "code": "WRONG_RESULT",
+    "actual": false
+  },
+  {
+    "url": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+    "sha256": "d85045d4300d7d57c891336b95df532e73f34c22ffcd222452b6d08b9d127d5d",
+    "contract": "range.json",
+    "fix": "https://github.com/npm/node-semver/commit/9c8692ae05416e9dbe88d95ffe2b80e6964550fe",
+    "verdict": "PASSED"
+  },
+  {
+    "url": "https://registry.npmjs.org/semver/-/semver-7.8.1.tgz",
+    "sha256": "5f5e1339fbb6085f8dddba12275f431093b194875e2693b2292aab8a68cb6d1b",
+    "contract": "inc.json",
+    "fix": "https://github.com/npm/node-semver/commit/bea6028694a75e840f48b288ac019e9644cfe6e8",
+    "verdict": "FAILED",
+    "code": "WRONG_RESULT",
+    "actual": "3.0.0-alpha.beta.0"
+  },
+  {
+    "url": "https://registry.npmjs.org/semver/-/semver-7.8.2.tgz",
+    "sha256": "6586a8fa60ae36173444a8f8f3e264248c98fc15382cac46058c63c2077e7490",
+    "contract": "inc.json",
+    "fix": "https://github.com/npm/node-semver/commit/bea6028694a75e840f48b288ac019e9644cfe6e8",
+    "verdict": "PASSED"
+  }
+]

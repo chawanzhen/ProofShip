@@ -1,0 +1,6 @@
+[
+  {"name":"late audio","rule":"shift","anchors":[[0,640],[30000,30650],[60000,60630],[90000,90640]]},
+  {"name":"longer master","rule":"drift","anchors":[[0,640],[30000,30940],[60000,61240],[90000,91540]]},
+  {"name":"inserted scene","rule":"splice","anchors":[[0,640],[30000,30640],[60000,61540],[90000,91540]]},
+  {"name":"endpoints only","rule":"resample","anchors":[[0,640],[90000,91540]]}
+]

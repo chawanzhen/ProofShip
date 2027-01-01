@@ -1,0 +1,108 @@
+{
+  "schema": "proofship.handoff.v1",
+  "verdict": "UNVERIFIED",
+  "packetSha256": "bd73c33722732c3393a1626d8e137c046afd9f32999ee17a8eef7e9c7f1bce3f",
+  "profile": "publish",
+  "node": "v24.15.0",
+  "platform": "linux",
+  "arch": "x64",
+  "package": {
+    "name": "strip-comments",
+    "version": "2.0.1"
+  },
+  "candidateSha256": "829d9c9be62ea298d1811c2bd9a4897f03b9b2bc413cdd924390b90c0f41ad17",
+  "suiteSha256": "e6f6ce55c1dc34d0683aedb0024db3f1b7899d7d4257547f8308972e940e6c6e",
+  "baselineSha256": "38e804e35c49de493182a2f9679a6ef137e3d3ff05bb109bf6abbd0a581870fa",
+  "policy": {
+    "profile": "publish",
+    "query": "publish candidate",
+    "receiptId": "qr_4e76a13ef97647f2b9a82fb1",
+    "sha256": "3dd216c939132bdeee4878874ab6a6e2c0bd3d44e0a2c6d2b8117658d41a18fc",
+    "stateRoot": "sha256-94fc008e399ce325ce68777acb99442da15b675002ca22560ce04c0a75759c01",
+    "objectId": "sha256-522b3c774a9810af7d6cef96cf86fb07ed941b9a27f4ccbea872f2b84c664e21",
+    "ruleText": "Run twice. Check an exact value for each called entry and every listed behavior. Block wrong or missing evidence.",
+    "minCalls": 1,
+    "minExpected": 1,
+    "runs": 2,
+    "perEntry": true,
+    "required": [
+      {
+        "id": "keep-line",
+        "package": "strip-comments",
+        "check": {
+          "mode": "require",
+          "args": [
+            "//update",
+            {
+              "line": false
+            }
+          ],
+          "equals": "//update"
+        }
+      },
+      {
+        "id": "strip-block",
+        "package": "strip-comments",
+        "check": {
+          "mode": "require",
+          "args": [
+            "/*count*/",
+            {
+              "line": false
+            }
+          ],
+          "equals": ""
+        }
+      },
+      {
+        "id": "blank-line",
+        "package": "strip-indent",
+        "check": {
+          "mode": "import",
+          "export": "dedent",
+          "args": [
+            " "
+          ],
+          "equals": ""
+        }
+      },
+      {
+        "id": "keep-text",
+        "package": "strip-indent",
+        "check": {
+          "mode": "import",
+          "export": "dedent",
+          "args": [
+            " \nalpha\n\t\n"
+          ],
+          "equals": "alpha"
+        }
+      },
+      {
+        "id": "indent-depth",
+        "package": "strip-indent",
+        "check": {
+          "mode": "import",
+          "export": "default",
+          "args": [
+            "\tunicorn\n\t\tcake"
+          ],
+          "equals": "unicorn\n\tcake"
+        }
+      }
+    ]
+  },
+  "runs": 2,
+  "issues": [],
+  "stage": "handoff",
+  "cleared": false,
+  "coverage": {
+    "calls": 1,
+    "expected": 1
+  },
+  "missing": [
+    "keep-line"
+  ],
+  "message": "Required behavior is missing.",
+  "exit": 3
+}

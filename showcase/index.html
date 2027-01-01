@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>ProofShip · CueFit</title>
+<style>:root {
+  --ink:#172328; --muted:#535f65; --line:#d6dcd9; --teal:#096957;
+  --mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  font:16px/1.55 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f5f6f2;
+}
+* {box-sizing:border-box}
+body {margin:0 auto; width:min(1136px,92%)}
+button {font:inherit; color:inherit; cursor:pointer; border:0; padding:0; background:none}
+button:focus-visible,summary:focus-visible {outline:3px solid #1a8eeb; outline-offset:3px}
+code,b,pre {font:inherit; font-family:var(--mono); font-variant-numeric:tabular-nums}
+h1,h2,p,dl,dd,pre {margin:0}
+.row,header,.brand,.result,.reading {display:flex; align-items:center; gap:12px}
+.row,.reading {justify-content:space-between}
+header {height:76px; border-bottom:1px solid #c9d1cd; gap:18px}
+.brand {font-size:23px; font-weight:750; letter-spacing:-1px; gap:10px}
+.mark {position:relative; width:29px; height:29px; background:var(--ink); border-radius:6px; overflow:hidden}
+.mark:before,.mark:after {content:""; position:absolute; bottom:7px; height:7px; width:15px; transform:skew(-23deg); background:#93efc1; left:6px}
+.mark:after {width:10px; bottom:16px; left:10px; background:white}
+#edition {color:var(--muted); font-size:14px; border-left:1px solid #bcc6c1; padding-left:18px}
+#language {margin-left:auto; border:1px solid #b9c5bf; border-radius:6px; padding:6px 14px; font-size:14px; font-weight:550}
+#language:hover {background:white}
+h1 {font-size:clamp(30px,4vw,48px); line-height:1.25; font-weight:720; letter-spacing:-.044em; margin:34px 0 10px; text-wrap:balance}
+h1 span {display:inline-block; max-width:100%}
+#intro {color:var(--muted); font-size:17px; text-wrap:pretty}
+#cases {display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:26px 0 12px}
+#cases button {display:flex; gap:13px; align-items:center; border:1px solid #cdd6d1; padding:13px 18px; border-radius:8px; font-weight:590; font-size:15px; text-align:left}
+#cases button:before {content:attr(data-index); color:var(--muted); font:13px var(--mono)}
+#cases button:hover {background:#fff}
+#cases button[aria-pressed=true] {background:var(--ink); color:white; border-color:var(--ink)}
+#cases button[aria-pressed=true]:before {color:#99f3c7}
+.stage {display:grid; grid-template-columns:1.34fr 1fr; overflow:hidden; border:1px solid #d4dcd7; border-radius:12px; background:white; box-shadow:0 6px 12px #18281f04}
+.plot,.decision {display:flex; flex-direction:column; padding:26px 30px; min-width:0}
+.plot {background:#142329; color:white; --mint:#90edbd; --signal:var(--mint)}
+.plot.early {--signal:#ffa079}
+h2 {font-size:16px; font-weight:620; letter-spacing:-.012em}
+#play {padding:6px 12px; font-size:13px; border:1px solid #688188; border-radius:5px}
+#play:hover {background:#2c454d}
+#play {min-width:112px}
+.measure {justify-content:flex-start; align-items:baseline; margin:4px 0 17px; gap:18px}
+.measure strong {color:var(--signal); font:600 clamp(56px,6vw,80px)/1.25 var(--mono); letter-spacing:-.065em}
+.measure small {font-size:.43em; letter-spacing:-.045em}
+#comparison {font-size:17px; font-weight:560}
+.graph {position:relative; padding-top:8px; margin:auto 0 24px}
+.ticks {position:absolute; inset:0 0 26px; background:repeating-linear-gradient(90deg,#b3cece24 0 1px,transparent 1px 6.666667%); border-right:1px solid #b3cece24}
+.rail {height:23px; width:100%; margin:7px 0 17px; background:#263940; border-radius:2px; color:var(--mint)}
+.strip {height:100%; background:repeating-linear-gradient(120deg,transparent 0 5px,#1828311f 5px 7px),currentColor; border-right:3px solid white; border-radius:2px; transition:width .35s ease-out}
+.track {position:relative}
+.track.observed .rail {color:var(--signal)}
+.reading {font-size:14px; color:#deebeb}
+.reading b {font-weight:600; font-size:16px; color:white; background:#142329}
+.track.reached b {color:var(--mint)}
+.observed.reached b {color:var(--signal)}
+#cursor {position:absolute; inset:0 auto 26px 0; background:white; width:2px; box-shadow:0 0 0 1px #15252a22; visibility:hidden}
+#cursor:before {position:absolute; content:""; border:5px solid transparent; border-top-color:white; left:-4px; top:-6px}
+#ruler {position:relative; min-height:16px; font:13px var(--mono); color:#b4cacc}
+#ruler span {position:absolute; transform:translateX(-50%)}
+#ruler span:first-child {transform:none}
+#ruler span:last-child {transform:translateX(-100%)}
+#scope {color:#c0d2d5; font-size:13px; max-width:62ch; text-wrap:pretty}
+.decision {--tone:var(--teal)}
+.decision[data-result=MISMATCH] {--tone:#b43613}
+.decision[data-result=UNVERIFIED] {--tone:#8d5500}
+#policy {padding:3px; display:flex; border-radius:7px; gap:4px; background:#e9edea}
+#policy button {padding:6px 16px; font-size:14px; font-weight:600; border-radius:5px}
+#policy button[aria-pressed=true] {background:white; box-shadow:0 1px 3px #1b2a291a}
+.result {flex-wrap:wrap; gap:6px 14px; color:var(--tone); margin:20px 0 7px}
+.result strong {font-size:clamp(26px,2.5vw,36px); letter-spacing:-.04em; line-height:1.25}
+.result code {font-size:13px; font-weight:700}
+#story {font-size:15px; min-height:4.65em; color:#46555b; text-wrap:pretty}
+#story code {padding:0 4px; border-radius:3px; font-size:.94em; background:#eef1ef; color:var(--ink); overflow-wrap:anywhere}
+#checks {margin:14px 0 20px; font-size:14px}
+#checks div, .evidence dl div {display:grid; grid-template-columns:1fr auto; gap:12px; align-items:baseline; padding:8px 0; border-top:1px solid #e2e7e4}
+#checks dd {font-weight:620; text-align:right; color:var(--teal)}
+#checks dd.bad {color:var(--tone)}
+#checks dd.skip {color:var(--muted); font-weight:500}
+#next {display:flex; justify-content:space-between; align-items:center; color:var(--teal); font-size:15px; font-weight:620; text-align:left; margin-top:auto; width:100%}
+#next:after {content:"→"; font:24px/1 var(--mono); transition:transform .18s}
+#next:hover:after {transform:translateX(4px)}
+.evidence {margin-top:26px}
+.evidence>.row {margin-bottom:12px}
+.evidence h2 {font-size:21px; letter-spacing:-.03em}
+#name {font-size:14px; color:var(--muted)}
+details {border-top:1px solid #c6d1cd; padding:0 3px}
+summary {list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; font-weight:550; padding:15px 0; gap:12px}
+summary::-webkit-details-marker {display:none}
+summary:hover {color:var(--teal)}
+summary:after {content:"+"; font:22px/1 var(--mono)}
+details[open] summary:after {content:"−"}
+.evidence dl,pre {padding:14px 22px; margin-bottom:14px; border-radius:7px; background:white; font-size:14px}
+.evidence dl div {grid-template-columns:200px 1fr}
+.evidence dl div:first-child {border-top:0}
+.evidence dt {color:var(--muted)}
+.evidence dd {font-family:var(--mono)}
+pre {white-space:pre-wrap; overflow:auto; max-height:420px}
+.evidence,pre {overflow-wrap:anywhere}
+#changes p {margin-bottom:14px}
+footer {border-top:1px solid #c6d1cd; padding:18px 0 32px; color:var(--muted); font-size:13px}
+@media(max-width:980px){
+  .stage {grid-template-columns:1.1fr 1fr}
+  .plot,.decision {padding:22px}
+  #cases button {padding:11px 12px; gap:8px; font-size:14px}
+  #policy button {padding:6px 12px}
+  #comparison {font-size:15px}
+}
+@media(max-width:760px){
+  body {width:calc(100% - 32px)}
+  header {height:60px}
+  #edition {display:none}
+  h1 {margin-top:23px; font-size:clamp(25px,7.65vw,30px); letter-spacing:-.04em}
+  #intro {font-size:15px}
+  #cases {grid-template-columns:repeat(2,1fr); margin:18px 0 10px}
+  .stage {display:flex; flex-direction:column}
+  .plot,.decision {padding:18px}
+  .measure {gap:10px; margin-bottom:8px}
+  .measure strong {font-size:51px}
+  .graph {margin-bottom:15px}
+  .rail {height:18px; margin:5px 0 12px}
+  #ruler {font-size:12px}
+  .result {margin-top:14px}
+  #story {min-height:auto}
+  .evidence dl div {grid-template-columns:1fr; gap:3px}
+  .evidence dl,pre {font-size:13px; padding:10px 14px}
+  #next {min-height:42px}
+  #policy button,#play,#language {min-height:36px}
+  .evidence {margin-top:18px}
+}
+@media(max-width:430px){
+  #cases button {font-size:13px; padding:10px 7px; gap:6px}
+  #cases button:before {font-size:11px}
+  #policy button {padding:6px 9px}
+  .row {gap:7px}
+  h2 {font-size:14px}
+  #checks {font-size:13px}
+  #comparison {font-size:14px}
+  #play {font-size:12px; padding:6px 8px; min-width:101px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span>ProofShip</div>
+  <div id="edition"></div>
+  <button id="language" type="button" lang="en">English</button>
+</header>
+<main>
+  <h1 id="headline"></h1>
+  <p id="intro"></p>
+  <nav id="cases"></nav>
+  <div class="stage">
+    <section class="plot">
+      <div class="row">
+        <h2 id="timing"></h2>
+        <button id="play" type="button"></button>
+      </div>
+      <div class="row measure">
+        <strong><span id="delta"></span><small> ms</small></strong>
+        <span id="comparison"></span>
+      </div>
+      <div class="graph">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="track">
+          <div class="reading"><span id="reference"></span><b id="targetTime"></b></div>
+          <div class="rail"><div class="strip"></div></div>
+        </div>
+        <div class="track observed">
+          <div class="reading"><span id="candidate"></span><b id="candidateTime"></b></div>
+          <div class="rail"><div class="strip"></div></div>
+        </div>
+        <div id="cursor"></div>
+        <div id="ruler"></div>
+      </div>
+      <p id="scope"></p>
+    </section>
+    <section class="decision" id="decision">
+      <div class="row">
+        <h2 id="policyLabel"></h2>
+        <div role="group" aria-labelledby="policyLabel" id="policy">
+          <button type="button" id="preview"></button>
+          <button type="button" id="release"></button>
+        </div>
+      </div>
+      <div id="summary" aria-live="polite" aria-atomic="true">
+        <div class="result"><strong id="verdict"></strong><code id="code"></code></div>
+        <p id="story"></p>
+      </div>
+      <dl id="checks"></dl>
+      <button type="button" id="next"></button>
+    </section>
+  </div>
+  <section class="evidence">
+    <div class="row"><h2 id="detailsTitle"></h2><code id="name"></code></div>
+    <details>
+      <summary id="contentTitle"></summary>
+      <dl id="hashes"></dl>
+      <div id="changes"></div>
+    </details>
+    <details>
+      <summary id="receiptTitle"></summary>
+      <pre id="rule" lang="en"></pre>
+      <dl id="receipt"></dl>
+    </details>
+    <details>
+      <summary id="jsonTitle"></summary>
+      <pre id="raw"></pre>
+    </details>
+  </section>
+  <footer id="footer"></footer>
+</main>
+<script id="records" type="application/json">{"policies":{"local":{"profile":"local","required":["source","artifact"]},"preview":{"profile":"preview","required":["source"],"query":"preview candidate","receiptId":"qr_8bef378bf61a448d8bd592cf","sha256":"27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3","stateRoot":"sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f","objectId":"sha256-8dfba784925df44da0617b4c52b0a78ea32e8194ca0c5f9a0e12eca2217c9c6b","ruleText":"Check source tests for this snapshot. A preview permits review only. It does not clear a package for distribution."},"release":{"profile":"release","required":["source","artifact"],"query":"release candidate","receiptId":"qr_812b782e73824d258bb59c59","sha256":"27418b1155ebe9a37f8fb1d683cbb6c27bafe427ab2b90b07084c432b7bb96f3","stateRoot":"sha256-771e35d7ecf76ee9323c91432968c29a61789ab05c4f71dc060a82cbcb0ec34f","objectId":"sha256-dda23ae9be63878e93b5319e243e626cc89da110fe6b4c6511f5bde3be08b5d0","ruleText":"Require source tests for this snapshot and an artifact check bound to the package. If either link is missing, hold distribution."}},"cases":[{"id":"stale","file":"stale.zip","archiveSha256":"56dc1fd8921d52a85086523f39b135676579c0e9f5705f37e44b2cd260ce6d17","results":{"local":{"verdict":"MISMATCH","reasons":["PAYLOAD_CHANGED"]},"preview":{"verdict":"MISMATCH","reasons":["PAYLOAD_CHANGED"]},"release":{"verdict":"MISMATCH","reasons":["PAYLOAD_CHANGED"]}},"expectedPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","actualPayloadSha256":"b4a4e287db5e3c96844a7a44486458708d043e21bc5dad87eb4038676266e04c","sourceSha256":"2a1651590e6e4fc856390c0adb0cb4cbc887635af9a3f3ec9ff4446fe0b09151","checks":{"source":"PASS","artifact":"PASS"},"changes":[{"path":"index.html","type":"changed","expected":"74031be7ce8115dc811ccb626751d8a228ad99f4553ec489e93cfd6a49c31b99","actual":"5ff29261a1ec23655f9bdfc89a59ba5fecb002fad8f7acc68f479ea59dde3853"}],"observedMs":45640},{"id":"untested","file":"untested.zip","archiveSha256":"4d9ae5fcacf430a4d91a7a5ab0d814b7582811b7b3985c4f32c4549067bb8d52","results":{"local":{"verdict":"UNVERIFIED","reasons":["ARTIFACT_MISSING"]},"preview":{"verdict":"PASS","reasons":[]},"release":{"verdict":"UNVERIFIED","reasons":["ARTIFACT_MISSING"]}},"expectedPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","actualPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","sourceSha256":"2a1651590e6e4fc856390c0adb0cb4cbc887635af9a3f3ec9ff4446fe0b09151","checks":{"source":"PASS","artifact":"MISSING"},"changes":[],"observedMs":46090},{"id":"fixed","file":"fixed.zip","archiveSha256":"4d9ae5fcacf430a4d91a7a5ab0d814b7582811b7b3985c4f32c4549067bb8d52","results":{"local":{"verdict":"PASS","reasons":[]},"preview":{"verdict":"PASS","reasons":[]},"release":{"verdict":"PASS","reasons":[]}},"expectedPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","actualPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","sourceSha256":"2a1651590e6e4fc856390c0adb0cb4cbc887635af9a3f3ec9ff4446fe0b09151","checks":{"source":"PASS","artifact":"PASS"},"changes":[],"observedMs":46090},{"id":"repacked","file":"repacked.zip","archiveSha256":"36579ddcdc5822cca7dfbd892b9cccbe894887c450c0bdfb408ccc4d7da76f8e","results":{"local":{"verdict":"PASS","reasons":[]},"preview":{"verdict":"PASS","reasons":[]},"release":{"verdict":"PASS","reasons":[]}},"expectedPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","actualPayloadSha256":"1aa861133ba8497679fc2f737f8c02ab01ed14afe7e5487bb4d5bb61eac8392f","sourceSha256":"2a1651590e6e4fc856390c0adb0cb4cbc887635af9a3f3ec9ff4446fe0b09151","checks":{"source":"PASS","artifact":"PASS"},"changes":[],"observedMs":46090}],"sourceTests":12,"atMs":45000,"expectedMs":46090}</script>
+<script>const $ = selector => document.querySelector(selector);
+const {cases, sourceTests, policies, atMs, expectedMs} = JSON.parse($('#records').textContent);
+let en = location.hash === '#en', selected = 0, profile = 'release', animation;
+const tr = (zh, us) => en ? us : zh;
+const text = (selector, value) => { $(selector).textContent = value; };
+const element = (tag, value) => {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  return el;
+};
+const time = ms => new Date(ms).toISOString().slice(14,23);
+const end = Math.ceil((Math.max(expectedMs,...cases.map(c=>c.observedMs))-atMs+250)/500)*500;
+const x = ms => (ms-atMs)/end*100+'%';
+const facts = (root, rows) => {
+  root.replaceChildren();
+  for (const [title,value,cls] of rows) {
+    const row = element('div','');
+    const content = element('dd',value);
+    if (cls) content.className = cls;
+    row.append(element('dt',title),content);
+    root.append(row);
+  }
+};
+
+function stop() {
+  cancelAnimationFrame(animation);
+  animation = null;
+  $('#cursor').style.visibility = 'hidden';
+  for (const el of document.querySelectorAll('.track')) el.classList.remove('reached');
+  text('#play',tr('半速回放','Replay at ½×'));
+  $('#play').ariaLabel=$('#play').textContent;
+}
+$('#play').onclick = () => {
+  if (animation) return stop();
+  const started=performance.now();
+  $('#play').ariaLabel=tr('停止回放','Stop replay');
+  const cursor=$('#cursor');
+  cursor.style.visibility='visible';
+  const width=$('.graph').clientWidth;
+  const tick=now=>{
+    const dt=Math.max(0,Math.round((now-started)/2));
+    if (dt>=end) return stop();
+    cursor.style.transform='translateX('+ (dt/end * width) +'px)';
+    text('#play',tr('停 ','Stop ')+time(atMs+dt).slice(3));
+    $('.track').classList.toggle('reached',atMs+dt>=expectedMs);
+    $('.observed').classList.toggle('reached',atMs+dt>=cases[selected].observedMs);
+    animation=requestAnimationFrame(tick);
+  };
+  animation=requestAnimationFrame(tick);
+};
+
+function render() {
+  stop();
+  const c=cases[selected], result=c.results[profile], policy=policies[profile];
+  const preview=profile==='preview', stale=c.actualPayloadSha256!==c.expectedPayloadSha256;
+  const missing=c.checks.artifact==='MISSING', required=policy.required.includes('artifact');
+  const delta=c.observedMs-expectedMs;
+  const names=tr(['错装旧版','缺少测试','已验证版本','重新压缩'],['Stale build','Missing test','Tested build','Repacked ZIP']);
+  document.documentElement.lang=en?'en':'zh-CN';
+  text('#language',tr('English','中文'));
+  $('#language').lang=en?'zh-CN':'en';
+  text('#edition',tr('CueFit 交付验收','CueFit release review'));
+  $('#headline').replaceChildren(element('span',tr(sourceTests+' 项源码测试全过，',sourceTests+' source tests pass.')),en?' ':'',element('span',tr('交付包能发吗？','Can we ship the ZIP?')));
+  text('#intro',tr('同一份 CueFit 源码，四种交付情况。切换场景，检查用户拿到的 ZIP。','One CueFit source tree, four delivery scenarios. Inspect what actually ships.'));
+  $('#cases').ariaLabel=tr('交付场景','Packaging scenarios');
+  cases.forEach((item,i)=>{
+    const button=$('#cases').children[i];
+    button.textContent=names[i];
+    button.setAttribute('aria-pressed',String(i===selected));
+  });
+  text('#timing',tr('字幕时间对比','Subtitle timing'));
+  text('#comparison',delta===0?tr('时间一致','In sync'):delta<0?tr('字幕提前','Early in ZIP'):tr('字幕延后','Late in ZIP'));
+  text('#delta',Math.abs(delta));
+  $('.plot').classList.toggle('early',delta!==0);
+  text('#reference',tr('参考构建','Reference build'));
+  text('#candidate',tr('交付包','Candidate ZIP'));
+  text('#targetTime',time(expectedMs));
+  text('#candidateTime',time(c.observedMs));
+  $('.strip').style.width=x(expectedMs);
+  $('.observed .strip').style.width=x(c.observedMs);
+  text('#scope',tr('原字幕起点 '+time(atMs)+'。这里展示独立的浏览器实测记录。验收命令只读取 ZIP，不执行包内代码。','Original cue at '+time(atMs)+'. Times come from a separate browser run. ProofShip reads the ZIP without running its code.'));
+  text('#policyLabel',tr('验收规则','Knolo policy'));
+  text('#preview',tr('预览','Preview'));
+  text('#release',tr('发布','Release'));
+  for(const b of $('#policy').children) b.setAttribute('aria-pressed',String(profile===b.id));
+  const stories={
+    stale:tr('参考构建通过了测试，交付包却装了旧版 ','The reference build passed. The ZIP contains an older '),
+    untested:required?
+      tr('与场景 03 的 ZIP 完全相同，但少了成品测试记录。切到预览规则，看同一份证据能否通过。','This ZIP matches case 03 byte for byte, but the build lacks a test record. Switch to Preview to compare.'):
+      tr('预览只要求源码测试和文件匹配。同一份证据切到发布规则，就会缺少成品测试。','Preview requires source tests and matching files. Release also requires evidence of a build test.'),
+    fixed:tr('交付内容与通过测试的参考构建逐文件一致。换一种压缩方式，结论会变吗？','Every file matches the tested reference build. Would repacking it change the verdict?'),
+    repacked:tr('ZIP 的摘要变了，解压后的文件路径和内容保持一致，验收仍通过。','The ZIP digest changed. File paths and contents still match the tested build, so the check passes.')
+  };
+  const verdicts={PASS:tr(preview?'可预览':'验收通过',preview?'Preview OK':'Release OK'),MISMATCH:tr('内容不符','Files differ'),UNVERIFIED:tr('证据不足','Test required')};
+  $('#decision').dataset.result=result.verdict;
+  text('#verdict',verdicts[result.verdict]);
+  text('#code',result.verdict);
+  text('#story',stories[c.id]);
+  if (stale) $('#story').append(element('code',c.changes[0].path), tr('。请用已测版本重新打包。','. Repack the tested build.'));
+  const ok=tr('通过','Passed');
+  facts($('#checks'),[
+    [tr('源码测试','Source checks'),c.checks.source==='PASS'?ok:c.checks.source],
+    [tr('参考成品测试','Reference build test'),missing?(required?tr('缺少记录','Missing'):tr('缺少记录 · 非必需','Missing · Optional')):ok,missing?(required?'bad':'skip'):''],
+    [tr('交付文件比对','Payload comparison'),stale?tr('不一致','Mismatch'):tr('一致','Match'),stale?'bad':'']
+  ]);
+  const next=names[(selected+1)%cases.length];
+  text('#next',tr('下一场景 · '+next,'Next · '+next));
+  text('#detailsTitle',tr('验收证据','Evidence'));
+  text('#name',c.file);
+  text('#contentTitle',tr('文件差异与 SHA-256 摘要','File changes and SHA-256 digests'));
+  const rows=[
+    [tr('源码','Source'),c.sourceSha256],
+    [tr('参考构建内容','Reference payload'),c.expectedPayloadSha256],
+    [tr('交付包内容','Candidate payload'),c.actualPayloadSha256],
+    [tr('ZIP 文件','Archive'),c.archiveSha256]
+  ];
+  if(c.id==='repacked') rows.push([tr('重新压缩前的 ZIP','Original ZIP'),cases.find(v=>v.id==='fixed').archiveSha256]);
+  if(c.id==='untested') rows.push([tr('场景 03 的 ZIP','Case 03 archive'),cases.find(v=>v.id==='fixed').archiveSha256]);
+  facts($('#hashes'),rows);
+  $('#changes').replaceChildren();
+  for(const change of c.changes) {
+    const dl=element('dl','');
+    facts(dl,[[tr('路径','Path'),change.path],[tr('变更','Change'),change.type],[tr('参考文件','Reference file'),change.expected],[tr('交付文件','Candidate file'),change.actual]]);
+    $('#changes').append(dl);
+  }
+  if(!c.changes.length) $('#changes').append(element('p',tr('没有文件差异。','No payload changes.')));
+  text('#receiptTitle',tr('Knolo 规则与检索凭证','Knolo rule and retrieval receipt'));
+  text('#rule',policy.ruleText);
+  facts($('#receipt'),Object.entries({profile,required:policy.required.join(', '),query:policy.query,receiptId:policy.receiptId,objectId:policy.objectId,stateRoot:policy.stateRoot,sha256:policy.sha256}));
+  text('#jsonTitle',tr('原始场景数据','Recorded case data'));
+  text('#raw',JSON.stringify(c,null,2));
+  text('#footer',tr('离线回放，切换操作只读取已保存的结果。Knolo 凭证可校验规则检索，验收结论只适用于所选规则和记录的检查。','Offline replay of recorded results. Knolo receipts verify rule retrieval. Verdicts cover only the selected policy and recorded checks.'));
+}
+cases.forEach((c,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.index=String(i+1).padStart(2,'0');
+  button.onclick=()=>{selected=i;render()};
+  $('#cases').append(button);
+});
+$('#language').onclick=()=>{en=!en;render()};
+for (const button of $('#policy').children) button.onclick=()=>{profile=button.id;render()};
+$('#next').onclick=()=>{
+  selected=(selected+1)%cases.length;
+  render();
+  if($('#cases').getBoundingClientRect().top<0) $('#cases').scrollIntoView({block:'start'});
+};
+for(let ms=0;ms<=end;ms+=500) {
+  const label=element('span',time(atMs+ms).slice(3));
+  label.style.left=x(atMs+ms);
+  $('#ruler').append(label);
+}
+render();
+</script>
+</body>
+</html>

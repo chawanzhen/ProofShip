@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CueFit · Timing preview</title>
+<style>
+* { box-sizing: border-box }
+body { display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 16px; background: #edf1ed; color: #15352f; font: 16px/1.5 system-ui, sans-serif }
+main { width: min(100%, 700px); min-width: 0; padding: clamp(18px,5vw,48px); border: 1px solid #dce3db; border-radius: 16px; background: #fff; box-shadow: 0 15px 50px #16382c0c }
+header, footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #52655f }
+b { font-size: 21px; letter-spacing: -1px; color: #15352f }
+h1 { margin: 44px 0 12px; font-size: 14px; font-weight: 600; color: #087965 }
+output { display: block; margin-bottom: 32px; font: bold clamp(16px,5.9vw,44px)/1.35 ui-monospace,monospace; letter-spacing: -.06em }
+input { width: 100%; margin: 0; accent-color: #087965; cursor: pointer }
+p { color: #425c54; margin: 32px 0 0; font-size: 15px }
+</style>
+<main>
+  <header><b>CueFit</b><span>Linear drift · 4 anchors</span></header>
+  <h1><label for="time">Subtitle cue → speech onset</label></h1>
+  <output id="result" for="time"></output>
+  <input id="time" type="range" min="0" max="90000" step="100" value="45000">
+  <footer><span>00:00</span><span>01:30</span></footer>
+  <p>Drag to preview a cue. The first word starts 640 ms late. By the last word, the delay has grown to 1,540 ms.</p>
+</main>
+<script>/*CUEFIT*/</script>
+</html>

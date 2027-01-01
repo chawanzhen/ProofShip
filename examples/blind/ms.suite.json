@@ -1,0 +1,647 @@
+{
+  "schema": "proofship.suite.v1",
+  "package": "ms",
+  "baselineSha256": "1157a6e30d3ffe1b9fcaf3a39caf159f8dc981199a3380c78ddd89f73bcefb48",
+  "checks": [
+    {
+      "mode": "require",
+      "args": [
+        "1s"
+      ],
+      "equals": 1000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5s"
+      ],
+      "equals": 2500,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.1s"
+      ],
+      "equals": 100,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.3s"
+      ],
+      "equals": 300,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.7s"
+      ],
+      "equals": 700,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.29s"
+      ],
+      "equals": 290,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.58s"
+      ],
+      "equals": 580,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.001s"
+      ],
+      "equals": 1001,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.005s"
+      ],
+      "equals": 1005,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.1s"
+      ],
+      "equals": 1100,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.2s"
+      ],
+      "equals": 1200,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25s"
+      ],
+      "equals": 1250,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-0.1s"
+      ],
+      "equals": -100,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.005s"
+      ],
+      "equals": -1005,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.1s"
+      ],
+      "equals": -1100,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-2.5s"
+      ],
+      "equals": -2500,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1m"
+      ],
+      "equals": 60000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5m"
+      ],
+      "equals": 150000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.1m"
+      ],
+      "equals": 6000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.3m"
+      ],
+      "equals": 18000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.7m"
+      ],
+      "equals": 42000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.29m"
+      ],
+      "equals": 17400,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.58m"
+      ],
+      "equals": 34800,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.001m"
+      ],
+      "equals": 60060,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.005m"
+      ],
+      "equals": 60300,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.1m"
+      ],
+      "equals": 66000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.2m"
+      ],
+      "equals": 72000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25m"
+      ],
+      "equals": 75000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-0.1m"
+      ],
+      "equals": -6000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.005m"
+      ],
+      "equals": -60300,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.1m"
+      ],
+      "equals": -66000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-2.5m"
+      ],
+      "equals": -150000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1h"
+      ],
+      "equals": 3600000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5h"
+      ],
+      "equals": 9000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.1h"
+      ],
+      "equals": 360000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.3h"
+      ],
+      "equals": 1080000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.7h"
+      ],
+      "equals": 2520000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.29h"
+      ],
+      "equals": 1044000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.58h"
+      ],
+      "equals": 2088000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.001h"
+      ],
+      "equals": 3603600,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.005h"
+      ],
+      "equals": 3618000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.1h"
+      ],
+      "equals": 3960000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.2h"
+      ],
+      "equals": 4320000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25h"
+      ],
+      "equals": 4500000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-0.1h"
+      ],
+      "equals": -360000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.005h"
+      ],
+      "equals": -3618000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.1h"
+      ],
+      "equals": -3960000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-2.5h"
+      ],
+      "equals": -9000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1d"
+      ],
+      "equals": 86400000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5d"
+      ],
+      "equals": 216000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.1d"
+      ],
+      "equals": 8640000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.3d"
+      ],
+      "equals": 25920000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.7d"
+      ],
+      "equals": 60480000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.29d"
+      ],
+      "equals": 25056000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.58d"
+      ],
+      "equals": 50112000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.001d"
+      ],
+      "equals": 86486400,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.005d"
+      ],
+      "equals": 86832000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.1d"
+      ],
+      "equals": 95040000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.2d"
+      ],
+      "equals": 103680000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25d"
+      ],
+      "equals": 108000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-0.1d"
+      ],
+      "equals": -8640000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.005d"
+      ],
+      "equals": -86832000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.1d"
+      ],
+      "equals": -95040000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-2.5d"
+      ],
+      "equals": -216000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1y"
+      ],
+      "equals": 31557600000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "2.5y"
+      ],
+      "equals": 78894000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.1y"
+      ],
+      "equals": 3155760000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.3y"
+      ],
+      "equals": 9467280000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.7y"
+      ],
+      "equals": 22090320000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.29y"
+      ],
+      "equals": 9151704000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "0.58y"
+      ],
+      "equals": 18303408000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.001y"
+      ],
+      "equals": 31589157600,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.005y"
+      ],
+      "equals": 31715388000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.1y"
+      ],
+      "equals": 34713360000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.2y"
+      ],
+      "equals": 37869120000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "1.25y"
+      ],
+      "equals": 39447000000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-0.1y"
+      ],
+      "equals": -3155760000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.005y"
+      ],
+      "equals": -31715388000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-1.1y"
+      ],
+      "equals": -34713360000,
+      "source": "units:README#duration"
+    },
+    {
+      "mode": "require",
+      "args": [
+        "-2.5y"
+      ],
+      "equals": -78894000000,
+      "source": "units:README#duration"
+    }
+  ]
+}
