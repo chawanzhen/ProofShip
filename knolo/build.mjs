@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { copyFileSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { isolated, read, root, save } from './local.mjs';
@@ -68,11 +68,12 @@ await isolated(async ({ home, options, run }) => {
   const sources = join(root, pack.source);
   const empty = join(home, 'empty');
   mkdirSync(empty);
+  const skillRoots = [realpathSync.native(sources), realpathSync.native(empty)];
   run('box', 'init', '--config', settings, '--skills', sources,
       '--managed-skills', empty, '--agent', 'proofship');
   const { scopes, output } = read(settings);
   for (const [key, scope] of Object.entries(scopes)) {
-    assert.deepEqual(scope.roots, key === 'skills' ? [sources, empty] : []);
+    assert.deepEqual(scope.roots, key === 'skills' ? skillRoots : []);
   }
   run('box', 'build', '--config', settings);
   const config = join(output, 'knolo-mcp.json');
