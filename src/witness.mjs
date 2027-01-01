@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createReadStream } from 'node:fs';
 import { lstat, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { snapshot, validateFiles } from './payload.mjs';
 
 const SCHEMA = 'proofship.evidence.v1';
@@ -110,11 +110,15 @@ export async function record(recipePath, destination) {
   const recipe = await recipeAt(recipePath);
   const dest = resolve(destination);
   const inputs = await inputsFor(recipe);
-  for (const name of recipe.inputs) {
-    const rel = relative(join(recipe.dir, name), dest);
-    if (!rel || (!rel.startsWith('..' + sep) && rel !== '..' && !isAbsolute(rel)))
-      throw Error('Put the output outside the declared inputs.');
+  function assertOutsideInputs(target) {
+    for (const name of recipe.inputs) {
+      const rel = relative(join(recipe.dir, name), target);
+      if (!rel || (!rel.startsWith('..' + sep) && rel !== '..' && !isAbsolute(rel)))
+        throw Error('Put the output outside the declared inputs.');
+    }
   }
+  assertOutsideInputs(dest);
+  assertOutsideInputs(join(await realpath(dirname(dest)), basename(dest)));
   // A new directory prevents stale files from an earlier build being reused.
   await mkdir(dest);
   const out = join(dest, 'payload');
