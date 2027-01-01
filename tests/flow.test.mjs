@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { existsSync } from 'node:fs';
-import { mkdir, writeFile, readFile, rename, rm, mkdtemp, access } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, rename, rm, mkdtemp, access, symlink } from 'node:fs/promises';
 import { record, hashFile } from '../src/witness.mjs';
 import { check } from '../src/check.mjs';
 import { zipSync } from 'fflate';
@@ -155,6 +155,12 @@ test('refuse preexisting build directories and overlapping inputs', async t => {
   await assert.rejects(record(f.recipe, f.path('src/out')), /outside/);
   await mkdir(f.dest);
   await assert.rejects(f.capture(), { code: 'EEXIST' });
+});
+test('reject output through an alias of a declared input before creating it', async t => {
+  const f = await setup(t);
+  await symlink(f.path('src'), f.path('alias'), process.platform === 'win32' ? 'junction' : 'dir');
+  await assert.rejects(record(f.recipe, f.path('alias/out')), /outside/);
+  assert.equal(existsSync(f.path('src/out')), false);
 });
 test('CLI JSON is clean and exit codes separate all four outcomes', async t => {
   const f = await setup(t);
